@@ -64,6 +64,26 @@ Aktiva: Vishay PCN, J2 Sourcing, Fusion Greensheet, Astute, ECIA, TrendForce.
 Parkerade dokumenterade: ST, Infineon, onsemi, NXP, TI, Renesas, Nexperia, IBS,
 GlobX (se `licenses/`).
 
+## Dashboard (kommande)
+
+Se `DASHBOARD-PRD.md` för komplett beställning till Lovable. Kort:
+
+- Next.js 14-app under `dashboard/`, read-only.
+- Läser samma Postgres-vyer (`v_dashboard_*`) som Python-ingesten skriver till.
+- Sidor: Översikt, Signaler, Episoder, RFQ, Källstatus.
+- Mörkt tema, inga trackers, inga hemligheter i kod.
+
+Starta dashboard efter att Lovable byggt den:
+
+```bash
+cd dashboard
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Källstatus för dashboarden finns i `data/sources.json`.
+
 ## Regler
 
 - Inga anrop mot Nexar, Digi-Key, Mouser, Farnell eller TME.

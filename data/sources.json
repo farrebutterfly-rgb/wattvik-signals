@@ -1,0 +1,107 @@
+[
+  {
+    "name": "vishay",
+    "kind": "pcn",
+    "enabled": true,
+    "url": "https://vishay.com/en/quality/pcn-search",
+    "note": ""
+  },
+  {
+    "name": "stmicroelectronics",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.st.com/",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "infineon",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.infineon.com/quality/quality-management/product-change-notification",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "onsemi",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.onsemi.com/support/pcn",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "nxp",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.nxp.com/",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "ti",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.ti.com/quality-reliability/quality/product-change-notification.html",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "renesas",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.renesas.com/",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "nexperia",
+    "kind": "pcn",
+    "enabled": false,
+    "url": "https://www.nexperia.com/support/pcn",
+    "note": "Aktivering kräver dedikerad inkorg + PCN-prenumeration (mänsklig registrering). Se docs/PCN-aktivering-kompis.md."
+  },
+  {
+    "name": "j2sourcing",
+    "kind": "market_letter",
+    "enabled": true,
+    "url": "https://j2sourcing.com/feed/",
+    "note": ""
+  },
+  {
+    "name": "fusion_greensheet",
+    "kind": "market_letter",
+    "enabled": true,
+    "url": "https://info.fusionww.com/blog/rss.xml",
+    "note": ""
+  },
+  {
+    "name": "astute",
+    "kind": "market_letter",
+    "enabled": true,
+    "url": "https://www.astute.global/feed/",
+    "note": ""
+  },
+  {
+    "name": "globx",
+    "kind": "market_letter",
+    "enabled": false,
+    "url": "https://globx.eu/blog/",
+    "note": "HTML-sidan laddar men artikellistan är JS-renderad; 0 poster extraherad 2026-08-21."
+  },
+  {
+    "name": "ibs",
+    "kind": "market_letter",
+    "enabled": false,
+    "url": "https://www.ibselectronics.com/resources/news/",
+    "note": "HTTP 403 (WAF) vid hämtning 2026-08-21."
+  },
+  {
+    "name": "ecia",
+    "kind": "press",
+    "enabled": true,
+    "url": "https://www.ecianow.org/category/press-release/feed/",
+    "note": ""
+  },
+  {
+    "name": "trendforce",
+    "kind": "press",
+    "enabled": true,
+    "url": "https://www.trendforce.com/presscenter/news",
+    "note": ""
+  }
+]

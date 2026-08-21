@@ -20,6 +20,11 @@ def get_conn(dsn: str | None = None) -> psycopg.Connection:
 def init_db(conn: psycopg.Connection, schema_path: Path | None = None) -> None:
     sql = (schema_path or REPO_ROOT / "schema.sql").read_text(encoding="utf-8")
     conn.execute(sql)
+    # Kör migrationer i nummerordning
+    migrations_dir = REPO_ROOT / "db" / "migrations"
+    if migrations_dir.exists():
+        for path in sorted(migrations_dir.glob("*.sql")):
+            conn.execute(path.read_text(encoding="utf-8"))
 
 
 def insert_signals(conn: psycopg.Connection, signals: list[Signal]) -> int:
