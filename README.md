@@ -1,0 +1,72 @@
+# KRETS
+
+Eget repo för KRETS. Ingen HolgerAI-kod, inga grundhandlingar, ingen delad
+tooling. Kör från `release`-branchen; `main` får endast mergeas med godkännande av ägaren.
+
+## Vad som finns
+
+- **S1b — publika signalflöden** (`src/krets/ingest.py`)
+  Daglig hämtning av publika källor: tillverkar-PCN, distributörsmarknadsbrev,
+  branschpress. Endast rubrik+länk+datum lagras. Idempotet via PK
+  `(sig_date, source, url)`.
+- **S1a — RFQ-ingest** (`src/krets/rfq_ingest.py`)
+  CLI som läser `KRETS_RFQ-logg_mall.csv`, validerar svensk header och skriver
+  till `rfq`. Duplikatskydd på `rfq_id`.
+- **S4-facit — episodbibliotek** (`src/krets/episodes.py`)
+  Seedar 15 dokumenterade bristepisoder från `data/episodes_seed.json`.
+  Osäkra fält är `NULL` — inga gissningar.
+
+## Snabbstart (en kommandorad per steg)
+
+1. Kopiera miljöfilen:
+   ```bash
+   cp .env.example .env
+   ```
+2. Starta Postgres (Docker):
+   ```bash
+   docker run -d --name krets-db --restart unless-stopped \
+     -e POSTGRES_USER=krets -e POSTGRES_PASSWORD=krets-local-dev -e POSTGRES_DB=krets \
+     -p 127.0.0.1:5434:5432 -v "$PWD/data/pgdata:/var/lib/postgresql/data" postgres:16
+   ```
+3. Initiera databasen:
+   ```bash
+   uv run python -m krets init-db
+   ```
+4. Kör daglig ingest:
+   ```bash
+   uv run python -m krets ingest
+   ```
+5. Importera RFQ-mallen:
+   ```bash
+   uv run python -m krets rfq-import KRETS_RFQ-logg_mall.csv
+   ```
+6. Seeda episoder:
+   ```bash
+   uv run python -m krets seed-episodes
+   ```
+
+## Daglig drift
+
+Cron/scheduler kör `ops/run_daily.sh` 06:10 varje dag. På denna maskin styrs
+det av Hermes cronjob (se `ops/install_cron.sh` — macOS-systemets `crontab`
+kräver extra rättigheter och används därför inte). Körloggar sparas under
+`logs/`.
+
+## Tester
+
+```bash
+uv run pytest tests/ -v
+```
+
+## Källstatus (2026-08-21)
+
+Aktiva: Vishay PCN, J2 Sourcing, Fusion Greensheet, Astute, ECIA, TrendForce.
+Parkerade dokumenterade: ST, Infineon, onsemi, NXP, TI, Renesas, Nexperia, IBS,
+GlobX (se `licenses/`).
+
+## Regler
+
+- Inga anrop mot Nexar, Digi-Key, Mouser, Farnell eller TME.
+- Ingen skrapning av distributörers produktsidor.
+- Inga hemligheter i kod; allt som kan variera ligger i `.env`.
+- Larmmejl är stubbat till `logs/alerts.log`.

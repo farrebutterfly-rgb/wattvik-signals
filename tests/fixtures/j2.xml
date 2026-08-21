@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>The J2 Brief</title>
+    <link>https://j2sourcing.com/blog.html</link>
+    <atom:link href="https://j2sourcing.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Electronic component market intelligence from the J2 Sourcing trading desks in Malmo and Montpellier: pricing, lead times, end-of-life notices and excess stock.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 18 Aug 2026 12:06:47 +0000</lastBuildDate>
+    <ttl>60</ttl>
+    <item>
+      <title>High-capacitance MLCC lead times: 26 weeks</title>
+      <link>https://j2sourcing.com/brief/mlcc-high-capacitance-passives-crunch-2026.html</link>
+      <guid isPermaLink="true">https://j2sourcing.com/brief/mlcc-high-capacitance-passives-crunch-2026.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +0000</pubDate>
+      <description>High-capacitance MLCCs for AI servers now quote 20 to 26 weeks, up from 8. Which codes are short, how far prices have moved, and how to re-segment your BOM.</description>
+      <content:encoded><![CDATA[<p><a href="https://j2sourcing.com/brief/mlcc-high-capacitance-passives-crunch-2026.html"><img src="https://j2sourcing.com/assets/img/brief-mlcc-grid.jpg" alt="" width="600" style="max-width:100%" /></a></p><p>High-capacitance MLCCs for AI servers now quote 20 to 26 weeks, up from 8. Which codes are short, how far prices have moved, and how to re-segment your BOM.</p><p><a href="https://j2sourcing.com/brief/mlcc-high-capacitance-passives-crunch-2026.html">Read the full briefing &#8594;</a></p>]]></content:encoded>
+      <enclosure url="https://j2sourcing.com/assets/img/brief-mlcc-grid.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>MCU lead times: 52 weeks and counting</title>
+      <link>https://j2sourcing.com/brief/mcu-lead-times-52-weeks-stm32-nxp-renesas.html</link>
+      <guid isPermaLink="true">https://j2sourcing.com/brief/mcu-lead-times-52-weeks-stm32-nxp-renesas.html</guid>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
+      <description>ST&#x27;s July notice puts mainstream STM32 at 52 weeks. Which families are hit, why the oldest chips are the hardest to get, and the moves that keep a line fed.</description>
+      <content:encoded><![CDATA[<p><a href="https://j2sourcing.com/brief/mcu-lead-times-52-weeks-stm32-nxp-renesas.html"><img src="https://j2sourcing.com/assets/img/brief-mcu.jpg" alt="" width="600" style="max-width:100%" /></a></p><p>ST&#x27;s July notice puts mainstream STM32 at 52 weeks. Which families are hit, why the oldest chips are the hardest to get, and the moves that keep a line fed.</p><p><a href="https://j2sourcing.com/brief/mcu-lead-times-52-weeks-stm32-nxp-renesas.html">Read the full briefing &#8594;</a></p>]]></content:encoded>
+      <enclosure url="https://j2sourcing.com/assets/img/brief-mcu.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>DDR5 allocation: why memory is rationed</title>
+      <link>https://j2sourcing.com/brief/ddr5-allocation.html</link>
+      <guid isPermaLink="true">https://j2sourcing.com/brief/ddr5-allocation.html</guid>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
+      <description>What being on allocation means for DDR5 buyers: why HBM is eating DRAM capacity, who gets served first, and six moves that keep production running.</description>
+      <content:encoded><![CDATA[<p><a href="https://j2sourcing.com/brief/ddr5-allocation.html"><img src="https://j2sourcing.com/assets/img/brief-ddr5.jpg" alt="" width="600" style="max-width:100%" /></a></p><p>What being on allocation means for DDR5 buyers: why HBM is eating DRAM capacity, who gets served first, and six moves that keep production running.</p><p><a href="https://j2sourcing.com/brief/ddr5-allocation.html">Read the full briefing &#8594;</a></p>]]></content:encoded>
+      <enclosure url="https://j2sourcing.com/assets/img/brief-ddr5.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>Automotive semiconductors: AEC-Q and lead times</title>
+      <link>https://j2sourcing.com/brief/automotive-semiconductors-aec-q-lead-times-ev-demand.html</link>
+      <guid isPermaLink="true">https://j2sourcing.com/brief/automotive-semiconductors-aec-q-lead-times-ev-demand.html</guid>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Qualification paperwork stops an automotive line more often than wafer supply. What AEC-Q grades mean and why approving a second source takes months.</description>
+      <content:encoded><![CDATA[<p><a href="https://j2sourcing.com/brief/automotive-semiconductors-aec-q-lead-times-ev-demand.html"><img src="https://j2sourcing.com/assets/img/brief-automotive.jpg" alt="" width="600" style="max-width:100%" /></a></p><p>Qualification paperwork stops an automotive line more often than wafer supply. What AEC-Q grades mean and why approving a second source takes months.</p><p><a href="https://j2sourcing.com/brief/automotive-semiconductors-aec-q-lead-times-ev-demand.html">Read the full briefing &#8594;</a></p>]]></content:encoded>
+      <enclosure url="https://j2sourcing.com/assets/img/brief-automotive.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>Inventory strategy for electronics buyers</title>
+      <link>https://j2sourcing.com/brief/inventory-and-sourcing-strategy-for-electronic-components.html</link>
+      <guid isPermaLink="true">https://j2sourcing.com/brief/inventory-and-sourcing-strategy-for-electronic-components.html</guid>
+      <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
+      <description>Where the cash actually goes when you hold inventory, when VMI and consignment earn their keep, and how to set safety stock without guessing.</description>
+      <content:encoded><![CDATA[<p><a href="https://j2sourcing.com/brief/inventory-and-sourcing-strategy-for-electronic-components.html"><img src="https://j2sourcing.com/assets/img/brief-inventory.jpg" alt="" width="600" style="max-width:100%" /></a></p><p>Where the cash actually goes when you hold inventory, when VMI and consignment earn their keep, and how to set safety stock without guessing.</p><p><a href="https://j2sourcing.com/brief/inventory-and-sourcing-strategy-for-electronic-components.html">Read the full briefing &#8594;</a></p>]]></content:encoded>
+      <enclosure url="https://j2sourcing.com/assets/img/brief-inventory.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>Component obsolescence: EOL and last-time buys</title>
+      <link>https://j2sourcing.com/brief/component-obsolescence-eol-last-time-buy-playbook-2026.html</link>
+      <guid isPermaLink="true">https://j2sourcing.com/brief/component-obsolescence-eol-last-time-buy-playbook-2026.html</guid>
+      <pubDate>Wed, 20 May 2026 00:00:00 +0000</pubDate>
+      <description>Consumer IC lifecycles are down to 4.7 years. How to read an EOL notice, size a last-time buy, and find the part once the window has closed.</description>
+      <content:encoded><![CDATA[<p><a href="https://j2sourcing.com/brief/component-obsolescence-eol-last-time-buy-playbook-2026.html"><img src="https://j2sourcing.com/assets/img/brief-eol.jpg" alt="" width="600" style="max-width:100%" /></a></p><p>Consumer IC lifecycles are down to 4.7 years. How to read an EOL notice, size a last-time buy, and find the part once the window has closed.</p><p><a href="https://j2sourcing.com/brief/component-obsolescence-eol-last-time-buy-playbook-2026.html">Read the full briefing &#8594;</a></p>]]></content:encoded>
+      <enclosure url="https://j2sourcing.com/assets/img/brief-eol.jpg" type="image/jpeg" length="0" />
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    container_name: krets-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${KRETS_PG_USER}
+      POSTGRES_PASSWORD: ${KRETS_PG_PASSWORD}
+      POSTGRES_DB: ${KRETS_PG_DB}
+    ports:
+      - "127.0.0.1:${KRETS_PG_PORT}:5432"
+    volumes:
+      - ./data/pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KRETS_PG_USER} -d ${KRETS_PG_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

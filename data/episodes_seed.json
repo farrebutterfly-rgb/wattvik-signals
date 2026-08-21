@@ -1,0 +1,137 @@
+[
+  {
+    "episode_id": "stm32-mcu-shortage-2021-2022",
+    "mpn_pattern": "STM32*",
+    "category": "MCU",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.electropages.com/blog/2021/05/semiconductor-shortage-see-it-yourself"
+  },
+  {
+    "episode_id": "mlcc-shortage-2018-murata-yageo",
+    "mpn_pattern": null,
+    "category": "MLCC",
+    "onset_date": "2018-04-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.digitimes.com/news/a20180326PD202.html"
+  },
+  {
+    "episode_id": "automotive-mcu-shortage-2021",
+    "mpn_pattern": null,
+    "category": "MCU",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.supplychaindive.com/news/semiconductors-tsmc-general-motors-ford-Infineon-mcu/595214/"
+  },
+  {
+    "episode_id": "renesas-naka-n3-fab-fire-2021-03",
+    "mpn_pattern": null,
+    "category": "MCU",
+    "onset_date": "2021-03-19",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.renesas.com/en/about/press-room/notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire"
+  },
+  {
+    "episode_id": "texas-winter-storm-fab-shutdown-2021-02",
+    "mpn_pattern": null,
+    "category": "Semiconductor fab shutdown",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.bbc.com/news/technology-56114503"
+  },
+  {
+    "episode_id": "nexperia-dutch-china-auto-disruption-2025",
+    "mpn_pattern": null,
+    "category": "discrete semiconductors / automotive",
+    "onset_date": "2025-09-30",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.theguardian.com/business/2025/oct/31/nexperia-halts-chip-supples-china-threat-car-production"
+  },
+  {
+    "episode_id": "dram-nand-ai-shortage-2025-2026",
+    "mpn_pattern": null,
+    "category": "DRAM / NAND",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.trendforce.com/presscenter/news/20260202-12911.html"
+  },
+  {
+    "episode_id": "murata-mlcc-ai-server-price-hike-2026",
+    "mpn_pattern": null,
+    "category": "MLCC",
+    "onset_date": "2026-04-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.trendforce.com/news/2026/03/17/news-mlcc-giant-murata-reportedly-confirms-april-1-price-hike-on-key-components"
+  },
+  {
+    "episode_id": "infineon-power-price-hike-april-2026",
+    "mpn_pattern": null,
+    "category": "power semiconductors",
+    "onset_date": "2026-04-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.microchipusa.com/manufacturer-articles/infineon-price-increase-april-2026-how-ai-data-center-demand-is-impacting-power-semiconductor-supply"
+  },
+  {
+    "episode_id": "stm32-mcu-lead-time-extension-2026",
+    "mpn_pattern": "STM32*",
+    "category": "MCU",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.aetrixelec.com/blog/stmicroelectronics-mcu-lead-times-52-weeks-2027-orders"
+  },
+  {
+    "episode_id": "renesas-price-increase-july-2026",
+    "mpn_pattern": null,
+    "category": "MCU / automotive / industrial",
+    "onset_date": "2026-07-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.aetrixelec.com/blog/renesas-price-increase-july-2026"
+  },
+  {
+    "episode_id": "ti-price-hike-2026-04",
+    "mpn_pattern": null,
+    "category": "analog / power IC",
+    "onset_date": "2026-04-01",
+    "peak_date": null,
+    "price_delta_pct": 85,
+    "source_doc": "https://www.trendforce.com/news/2026/03/09/news-texas-instruments-reportedly-set-to-raise-prices-again-from-april-1-hikes-could-reach-85/"
+  },
+  {
+    "episode_id": "adi-price-hike-2026-02",
+    "mpn_pattern": null,
+    "category": "analog IC",
+    "onset_date": "2026-02-01",
+    "peak_date": null,
+    "price_delta_pct": 15,
+    "source_doc": "https://conevoelec.com/extension/d_blog_module/post?post_id=515"
+  },
+  {
+    "episode_id": "stm32-leadtime-52w-2026-07",
+    "mpn_pattern": "STM32*",
+    "category": "MCU",
+    "onset_date": null,
+    "peak_date": "2026-07-27",
+    "price_delta_pct": null,
+    "source_doc": "https://j2sourcing.com/brief/mcu-lead-times-52-weeks-stm32-nxp-renesas.html"
+  },
+  {
+    "episode_id": "enterprise-ssd-price-surge-2026-q2",
+    "mpn_pattern": null,
+    "category": "enterprise SSD",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": 90,
+    "source_doc": "https://info.fusionww.com/blog/the-greensheet-june-2026"
+  }
+]

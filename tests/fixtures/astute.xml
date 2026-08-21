@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:media="http://search.yahoo.com/mrss/" >
+
+<channel>
+	<title>Astute Group</title>
+	<atom:link href="https://www.astutegroup.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.astutegroup.com</link>
+	<description></description>
+	<lastBuildDate>Wed, 19 Aug 2026 20:33:32 +0000</lastBuildDate>
+	<language>en-GB</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.0.4</generator>
+
+<image>
+	<url>https://www.astutegroup.com/wp-content/uploads/2024/01/cropped-android-chrome-512x512-1-32x32.png</url>
+	<title>Astute Group</title>
+	<link>https://www.astutegroup.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>MLCC order books hit 2018 levels as AI servers swallow high-end capacitor capacity</title>
+		<link>https://www.astutegroup.com/news/general/mlcc-order-books-hit-2018-levels-as-ai-servers-swallow-high-end-capacitor-capacity/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Fri, 21 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59990</guid>
+
+					<description><![CDATA[Book-to-bill ratios at the three leading Japanese and Korean multilayer ceramic capacitor suppliers reached their highest levels since the pandemic by late June, TrendForce reported. Murata stood at 1.30, Samsung Electro-Mechanics at 1.31 and Taiyo Yuden at 1.25. The industry-wide ratio climbed to 1.04.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>Murata&#8217;s orders-to-backlog ratio has passed the peak that preceded the 2018 capacitor crisis, and lead times on AI-grade MLCCs have stretched from eight weeks to twenty-six. TrendForce expects the fourth quarter to decide whether this becomes a full shortage.</em></p>
+
+
+
+<p class="wp-block-paragraph">Book-to-bill ratios at the three leading Japanese and Korean multilayer ceramic capacitor suppliers reached their highest levels since the pandemic by late June, <a href="https://www.trendforce.com/presscenter/news/20260706-13136.html" target="_blank" rel="noreferrer noopener">TrendForce reported</a>. Murata stood at 1.30, Samsung Electro-Mechanics at 1.31 and Taiyo Yuden at 1.25. The industry-wide ratio climbed to 1.04.</p>
+
+
+
+<p class="wp-block-paragraph">One figure carries more weight than the rest. Murata&#8217;s first-quarter orders-to-backlog ratio reached 1.27, passing the 1.25 recorded at the start of the 2018 shortage — the most severe the industry has experienced. TrendForce reads this as &#8220;an elevated risk of supply shortages&#8221;.</p>
+
+
+
+<p class="wp-block-paragraph">The driver is AI server platform upgrades and the volume ramp of custom accelerators built by cloud providers, including Google TPU, AWS Trainium and Meta MTIA. Demand sits in high-capacitance, low-voltage, miniature parts.</p>
+
+
+
+<h3 class="wp-block-heading">The numbers behind the demand</h3>
+
+
+
+<p class="wp-block-paragraph">Scale explains the pressure. A standard enterprise server uses roughly 2,500 MLCCs; an eight-GPU AI server needs 15,000 to 25,000, and a full NVIDIA GB200 NVL72 rack consumes around 440,000, <a href="https://passive-components.eu/mlccs-in-the-age-of-ai-q2-2026-market-tightness/" target="_blank" rel="noreferrer noopener">according to the European Passive Components Institute</a>. Estimates for a Google TPU v8 rack reach 600,000 passive components.</p>
+
+
+
+<p class="wp-block-paragraph">Lead times on key AI and automotive codes have extended from roughly 8–10 weeks to 20–26 weeks or more, concentrated in high-capacitance X6S and X7R dielectrics. Supply is narrow: Murata and Samsung together hold an estimated 84% of the AI-grade segment. EPCI describes MLCCs in these designs as &#8220;hero components&#8221; requiring the same strategic management as GPUs.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<h3 class="wp-block-heading">Displacement, not just growth</h3>
+
+
+
+<p class="wp-block-paragraph">The effect for industrial and high-reliability buyers is displacement. Apple&#8217;s supply chain began building inventory one to two months earlier than usual, and automotive ODMs pulled procurement forward from July to May. In China, distributors raised prices on mainstream X5R consumer-grade parts by 15–25% in June. Astute Group has <a href="https://www.astutegroup.com/news/general/mlcc-shortages-deepen-as-ai-demand-extends-lead-times/">reported lead times exceeding 20 weeks</a> on affected families.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/damiansemple/" target="_blank" rel="noreferrer noopener">Damian Semple</a>, Franchise Marketing Manager, comments: &#8220;Check availability by exact part number, not by category. This market is polarised: some codes are fine, others are twenty-six weeks out, and a BOM-wide assumption costs you either way.&#8221;</p>
+
+
+
+<h3 class="wp-block-heading">The engineering consequence</h3>
+
+
+
+<p class="wp-block-paragraph">Substitution is harder than the part count suggests. At operating voltage and temperature, a 47 µF 0402 device delivers well below its nameplate capacitance, so power delivery network margin depends on effective capacitance under DC bias rather than the datasheet figure. Swapping a constrained code for an available one is a simulation and requalification exercise.</p>
+
+
+
+<p class="wp-block-paragraph">TrendForce expects capacity to stay occupied by AI orders as new platforms from NVIDIA, Google and AMD enter mass production. The fourth quarter is the point at which high-end MLCC supply either tips into a full shortage or holds.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>SynQor expands military MCOTS product family with new MCOTS-F-28-T-HE transient filter</title>
+		<link>https://www.astutegroup.com/news/defence/synqor-expands-military-mcots-product-family-with-new-mcots-f-28-t-he-transient-filter/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Thu, 20 Aug 2026 06:30:00 +0000</pubDate>
+				<category><![CDATA[Defence]]></category>
+		<category><![CDATA[Aerospace]]></category>
+		<category><![CDATA[General]]></category>
+		<category><![CDATA[Industrial]]></category>
+		<category><![CDATA[Maritime]]></category>
+		<category><![CDATA[Medical]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=60003</guid>
+
+					<description><![CDATA[SynQor, a franchised Astute manufacturer of rugged power conversion products, has expanded its Military COTS (MCOTS) product family with the new MCOTS-F-28-T-HE transient filter, designed for 28V military power systems requiring protection against high-energy voltage transients.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">SynQor, a franchised Astute manufacturer of rugged power conversion products, has expanded its Military COTS (MCOTS) product family with the new MCOTS-F-28-T-HE transient filter, designed for 28V military power systems requiring protection against high-energy voltage transients.</p>
+
+
+
+<p class="wp-block-paragraph">Transient protection is a persistent design requirement on military platforms, where power buses are exposed to switching transients, lightning-induced surges, and other high-energy events that can damage downstream electronics if not filtered at the source. The MCOTS-F-28-T-HE adds a qualified, off-the-shelf filtering option to SynQor&#8217;s existing MCOTS range, aimed at reducing the design and qualification burden for engineers who would otherwise need a custom transient protection solution.</p>
+
+
+
+<p class="wp-block-paragraph">For power systems engineers on military and aerospace platforms, a franchised, pre-qualified MCOTS filter reduces both schedule risk and the testing burden associated with a bespoke design — particularly valuable on programmes where MIL-STD-704 or MIL-STD-1275 transient requirements apply directly to the 28V bus.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">SynQor&#8217;s continued expansion of the MCOTS family also signals ongoing investment in the rugged power conversion space at a time when platform electrification and increased onboard power demand are pushing more attention onto power quality and protection at the system level.</p>
+
+
+
+<p class="wp-block-paragraph">As a franchised <a href="https://www.astutegroup.com/services/franchise-electronics/franchise-lines/synqor/">SynQor</a> distributor, Astute can support customers specifying the MCOTS-F-28-T-HE against a live 28V power architecture, including datasheet review and lead-time guidance.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Next steps</strong></p>
+
+
+
+<p class="wp-block-paragraph">Request the MCOTS-F-28-T-HE datasheet <a href="https://www.astutegroup.com/about/contact/enquiry-form/?source=Contact-page">via Astute</a> to assess fit against your platform&#8217;s transient protection requirements.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Washington tightens the screws on defence sourcing — and the deadline is 2027</title>
+		<link>https://www.astutegroup.com/news/defence/washington-tightens-the-screws-on-defence-sourcing-and-the-deadline-is-2027/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Wed, 19 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[Defence]]></category>
+		<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59992</guid>
+
+					<description><![CDATA[President Trump signed an executive order on 20 July restricting when defence contractors may source critical materials from China and other prohibited suppliers, Defense News reported. Showing that a Chinese supplier is cheapest no longer secures a waiver. Contractors must prove they searched for alternatives, document where materials originate and submit a plan to move away. Those that fail face loss of contracts. White House adviser Peter Navarro put it bluntly: "No more: 'we tried nothing and we're out of options'."]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>A July executive order forces US defence contractors to prove exhaustive sourcing efforts before buying critical materials from China, and a tungsten scrap export ban takes effect on 27 August. Both push qualification work onto lower-tier suppliers.</em></p>
+
+
+
+<p class="wp-block-paragraph">President Trump signed an executive order on 20 July restricting when defence contractors may source critical materials from China and other prohibited suppliers, <a href="https://www.defensenews.com/news/pentagon-congress/2026/07/20/new-executive-order-tightens-defense-supply-chain-waiver-rules/" target="_blank" rel="noreferrer noopener">Defense News reported</a>. Showing that a Chinese supplier is cheapest no longer secures a waiver. Contractors must prove they searched for alternatives, document where materials originate and submit a plan to move away. Those that fail face loss of contracts. White House adviser Peter Navarro put it bluntly: &#8220;No more: &#8216;we tried nothing and we&#8217;re out of options&#8217;.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">The order goes further than waivers. It directs the Pentagon to draft rules requiring contractors to map critical defence supply chains from raw material to finished weapon system, identifying the origins of minerals, components and software. That visibility extends past the primes into lower-tier suppliers, who must also be assessed for foreign ownership and manufacturing risk.</p>
+
+
+
+<h3 class="wp-block-heading">The qualification burden lands downstream</h3>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://www.whitehouse.gov/fact-sheets/2026/07/fact-sheet-president-donald-j-trump-secures-americas-defense-supply-chains-and-ensures-domestic-acquisition-of-critical-materials/" target="_blank" rel="noreferrer noopener">White House fact sheet</a> says the order limits waivers under 10 U.S.C. 4872 and in some cases requires &#8220;mitigation plans to onshore supply chains&#8221;. It encourages contractors to qualify new domestic and partner-nation sources, removing regulatory barriers in that process.</p>
+
+
+
+<p class="wp-block-paragraph">That last point carries the operational weight. Qualifying a new source for a flight-critical part means test data, traceability records and design authority approval, not procurement paperwork. Removing regulatory barriers shortens one part of that timeline, not the rest.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<h3 class="wp-block-heading">A second measure lands this month</h3>
+
+
+
+<p class="wp-block-paragraph">A tighter constraint arrives sooner. The Commerce Department&#8217;s Bureau of Industry and Security has ruled that 100% of US sales of tungsten scrap and battery black mass must go to US buyers, <a href="https://nam.org/administration-restricts-exports-of-critical-minerals-scrap" target="_blank" rel="noreferrer noopener">according to the National Association of Manufacturers</a>. Published in the Federal Register on 6 August, it enters force on <strong>27 August</strong> and runs for a year.</p>
+
+
+
+<p class="wp-block-paragraph">BIS may extend the restrictions to further recoverable critical minerals &#8220;at any point in time&#8221;, with end-of-life permanent magnets named as a candidate — which would reach into motors, actuators and electromechanical assemblies. Exceptions are case by case.</p>
+
+
+
+<h3 class="wp-block-heading">What it means outside the US</h3>
+
+
+
+<p class="wp-block-paragraph">Two consequences follow for European and UK suppliers into US programmes. Material that once left the US as scrap now stays there, removing a source of secondary tungsten for buyers already competing for non-Chinese supply. And the mapping requirement will propagate downward as primes push documentation obligations onto suppliers.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/damiansemple/" target="_blank" rel="noreferrer noopener">Damian Semple</a>, Franchise Marketing Manager, comments: &#8220;Traceability is becoming a contractual requirement, not a quality nicety. Suppliers who can evidence material origin through authorised channels will clear these reviews; those relying on brokers will not.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">US defence procurement rules restrict Chinese-sourced tungsten from 1 January 2027. The qualification work that implies is largely still ahead.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Quell&#8217;s EESeal Builder tool arrives as MIL-STD-461H compliance takes hold</title>
+		<link>https://www.astutegroup.com/news/defence/quells-eeseal-builder-tool-arrives-as-mil-std-461h-compliance-takes-hold/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Tue, 18 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[Defence]]></category>
+		<category><![CDATA[Aerospace]]></category>
+		<category><![CDATA[General]]></category>
+		<category><![CDATA[Astute News]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59998</guid>
+
+					<description><![CDATA[Quell, a franchised Astute manufacturer of EMI/RFI sealing and shielding solutions, has launched EESeal Builder, a configuration tool designed to help engineers specify compliant EMI seals against the newly enforced MIL-STD-461H requirements for electromagnetic interference control.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Quell, a franchised Astute manufacturer of EMI/RFI sealing and shielding solutions, has launched EESeal Builder, a configuration tool designed to help engineers specify compliant EMI seals against the newly enforced MIL-STD-461H requirements for electromagnetic interference control.</p>
+
+
+
+<p class="wp-block-paragraph">MIL-STD-461H represents a tightening of electromagnetic compatibility requirements across defence platforms, and compliance is increasingly a gating requirement for programme qualification rather than a late-stage checkbox. Quell&#8217;s EESeal Builder lets engineers configure a seal specification against their enclosure and interference requirements directly, aiming to shorten the path from requirement to a buildable, compliant part.</p>
+
+
+
+<p class="wp-block-paragraph">For design engineers working on enclosures, connectors, or chassis integration for defence and aerospace platforms, this is directly relevant: EMI sealing decisions made early avoid costly requalification later if a design fails MIL-STD-461H testing. The tool&#8217;s self-service configuration approach also reduces the back-and-forth typically needed with a supplier&#8217;s applications engineering team to reach a workable specification.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.astutegroup.com/services/franchise-electronics/franchise-lines/quell/">Quell</a> is also offering free EESeal samples and short demo sessions for engineers evaluating the tool against a live requirement — a low-friction way to validate fit before committing a design.</p>
+
+
+
+<p class="wp-block-paragraph">As a franchised Quell distributor, Astute can support customers through EESeal Builder specification and sourcing, and can advise on MIL-STD-461H compliance strategy more broadly for platforms still working through requalification.</p>
+
+
+
+<h2 class="wp-block-heading">Next steps</h2>
+
+
+
+<p class="wp-block-paragraph">Request an EESeal sample or a short demo <a href="https://www.astutegroup.com/about/contact/enquiry-form/?source=Contact-page">via Astute</a> to evaluate fit against your current enclosure design.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>SK hynix stakes $38bn on memory — but relief is three years out</title>
+		<link>https://www.astutegroup.com/news/memory-shortages/sk-hynix-stakes-38bn-on-memory-but-relief-is-three-years-out/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Mon, 17 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[Memory Shortages]]></category>
+		<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59987</guid>
+
+					<description><![CDATA[SK hynix's board approved 54 trillion Korean won — about $38.1bn — on 7 August for two new fabrication plants, CNBC reported. Some 35.2 trillion won goes to Y2, a DRAM plant at Yongin; 19.1 trillion won to M17, a NAND facility at Cheongju.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>SK hynix has approved $38.1bn for two new memory fabs, yet neither opens before December 2028. With DRAM contract prices still climbing and NVIDIA reworking the Rubin Ultra&#8217;s HBM configuration, memory scarcity is now changing chip specifications, not just prices.</em></p>
+
+
+
+<p class="wp-block-paragraph">SK hynix&#8217;s board approved 54 trillion Korean won — about $38.1bn — on 7 August for two new fabrication plants, <a href="https://www.cnbc.com/2026/08/07/sk-hynix-memory-chips-ai-prices.html" target="_blank" rel="noreferrer noopener">CNBC reported</a>. Some 35.2 trillion won goes to Y2, a DRAM plant at Yongin; 19.1 trillion won to M17, a NAND facility at Cheongju.</p>
+
+
+
+<p class="wp-block-paragraph">The dates matter more than the sum. M17 breaks ground in February 2027 and opens its first cleanroom in December 2028. Y2 follows in June 2029. Nothing in this announcement changes what buyers can get before then. SK hynix framed the decision squarely around delivery, saying that in the AI era &#8220;the ability to supply the required volume at the exact moment customers need it&#8221; now decides competitive position.</p>
+
+
+
+<p class="wp-block-paragraph">Meanwhile, prices keep rising. Conventional DRAM contract prices are forecast up 13–18% quarter-on-quarter in the third quarter, with NAND Flash up 10–15%, <a href="https://www.trendforce.com/presscenter/news/20260703-13134.html" target="_blank" rel="noreferrer noopener">according to TrendForce</a> — a marked slowdown from roughly 60% in the second quarter. The reason for that slowdown is not extra supply. It is buyer exhaustion. TrendForce notes that &#8220;price tolerance among consumer customers has reached its limit&#8221;, a reading <a href="https://www.tomshardware.com/pc-components/ram/memory-price-surge-begins-to-cool-as-consumers-hit-affordability-limit-ai-demand-still-keeps-dram-and-nand-prices-climbing-through-q3-2026" target="_blank" rel="noreferrer noopener">Tom&#8217;s Hardware</a> shares.</p>
+
+
+
+<p class="wp-block-paragraph">A ceiling set by affordability holds only while a substitute exists. Most industrial and embedded programmes have none.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><a href="https://www.astutegroup.com/services/global-sourcing/memory-offer/">We help you source memory stock</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/damiansemple/" target="_blank" rel="noreferrer noopener">Damian Semple</a>, Franchise Marketing Manager, comments: &#8220;Memory lead times now set build schedules. Buyers securing allocation early, through authorised channels, will hold cost and delivery positions that late entrants cannot recover.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Suppliers continue steering wafer capacity towards server and HBM products, thinning the volume left for PC DRAM even where 2026 OEM commitments remain in place. Smartphone vendors are raising handset prices to cover high LPDRAM costs. Consumer DRAM for televisions shows weak demand yet rising prices, because major suppliers are leaving the segment faster than Taiwanese DDR4 expansion can replace them.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The squeeze has now reached the specification sheet. NVIDIA has widened its evaluation of the Rubin Ultra&#8217;s memory beyond the original 12-Hi HBM4e baseline to include 8-Hi HBM4e, 12-Hi HBM4 and 8-Hi HBM4, <a href="https://www.trendforce.com/presscenter/news/20260804-13166.html" target="_blank" rel="noreferrer noopener">TrendForce reported on 4 August</a>. No specification is final. Two constraints drive it: DRAM scarcity through 2027 capping the wafer capacity available for HBM, and unresolved validation and yield ramp for 12-Hi HBM4e. Cloud providers already cut RDIMM capacities during the first half of 2026, and NVIDIA halved SOCAMM capacity on its Vera Rubin Superchip modules over LPDDR5X supply.</p>
+
+
+
+<p class="wp-block-paragraph">A component that loses capacity late in a programme triggers requalification, not substitution.</p>
+
+
+
+<p class="wp-block-paragraph">Omdia projects DRAM and NAND demand each growing 19% annually through 2030. SK hynix&#8217;s new capacity lands in 2028 and 2029. Any sourcing model assuming memory normalises before then is working from the wrong dates.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>TSMC Talent and Water Shortages Raise Chip Supply Risks</title>
+		<link>https://www.astutegroup.com/news/general/tsmc-talent-and-water-shortages-raise-chip-supply-risks/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Fri, 14 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59945</guid>
+
+					<description><![CDATA[TSMC chief executive C.C. Wei warned in June that shortages of skilled workers and reliable water supplies remain constraints on Taiwan’s semiconductor manufacturing capacity, as demand for advanced chips continues to rise. Speaking at a new science park ceremony in Pingtung, southern Taiwan, Wei said talent is now the company’s most pressing resource constraint, while water availability remains a concern for production planning. Reuters reported the comments.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>Talent constraints add pressure to Taiwan semiconductor capacity</em></p>
+
+
+
+<p class="wp-block-paragraph">TSMC chief executive C.C. Wei warned in June that shortages of skilled workers and reliable water supplies remain constraints on Taiwan’s semiconductor manufacturing capacity, as demand for advanced chips continues to rise. Speaking at a new science park ceremony in Pingtung, southern Taiwan, Wei said talent is now the company’s most pressing resource constraint, while water availability remains a concern for production planning. <a href="https://www.reuters.com/world/asia-pacific/tsmc-boss-frets-about-shortages-talent-water-taiwan-2026-06-12/" target="_blank" rel="noopener">Reuters</a> reported the comments.</p>
+
+
+
+<p class="wp-block-paragraph">The warning comes as Taiwan continues to manufacture most of the advanced semiconductors supporting the artificial intelligence market. TSMC is expanding production outside Taiwan, including a planned $165 billion investment in Arizona, but Wei has repeatedly said Taiwan will remain the company’s main manufacturing and research centre. <a href="https://telecom.economictimes.indiatimes.com/news/devices/tsmc-ceo-warns-of-talent-and-water-shortages-amid-growing-semiconductor-demand/131679279" target="_blank" rel="noreferrer noopener">ETTelecom</a> reported that TSMC expects demand for semiconductors to continue increasing.</p>
+
+
+
+<p class="wp-block-paragraph">Wei described Taiwan’s long-running infrastructure constraints as the industry’s “five shortages”: water, power, labour, land and talent. The latest comments place skilled labour at the centre of the problem.</p>
+
+
+
+<p class="wp-block-paragraph">Recent rainfall has improved reservoir levels in southern Taiwan, reducing immediate pressure on industrial water supplies. The underlying risk has not disappeared. Taiwan imposed widespread water controls in 2021 during its worst drought on record, demonstrating how weather conditions can affect semiconductor manufacturing infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">“Just last month, I was still wondering: What should we do about water? Should we start using water trucks?” Wei said, according to <a href="https://www.reuters.com/world/asia-pacific/tsmc-boss-frets-about-shortages-talent-water-taiwan-2026-06-12/" target="_blank" rel="noreferrer noopener">Reuters</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Taiwan President Lai Ching-te told the Pingtung event that the government was close to completing plans to connect reservoirs, with the aim of improving water distribution and reducing regional supply constraints. Lai also outlined measures intended to attract foreign technical workers, including changes to work-permit procedures.</p>
+
+
+
+<p class="wp-block-paragraph">For chip manufacturing, the issue extends beyond the volume of water available. Semiconductor fabs require highly controlled process water, alongside dependable electricity and other utilities. Interruptions or restrictions can affect production schedules and add costs to manufacturing operations.</p>
+
+
+
+<p class="wp-block-paragraph">Wei said that while shortages of land, water and electricity could be addressed through infrastructure investment, the shortage of experienced technical workers remains harder to resolve.</p>
+
+
+
+<p class="wp-block-paragraph">“We may face shortages, but what we still lack most is talent,” Wei said.</p>
+
+
+
+<p class="wp-block-paragraph">That constraint matters as TSMC expands both existing Taiwanese operations and overseas capacity. New fabs require engineers, technicians and production specialists before they can contribute at full output. Recruiting and training workers therefore becomes part of the timetable for bringing additional wafer capacity online.</p>
+
+
+
+<p class="wp-block-paragraph">TSMC’s US expansion also illustrates the difficulty of reproducing Taiwan’s established semiconductor ecosystem elsewhere. The Arizona programme is receiving $165 billion of investment, yet the company continues to regard Taiwan as its main production and R&amp;D base. According to ETTelecom, Wei said Taiwan would remain “the most important place” for semiconductors.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The combination of rising advanced-chip demand, constrained technical labour and regional water risks adds another layer to semiconductor capacity planning. Increasing wafer output depends not only on fab construction and equipment installation but also on utilities and the availability of qualified personnel.</p>
+
+
+
+<p class="wp-block-paragraph">TSMC’s continued investment in Arizona provides geographic diversification, but Reuters reported that most of the company’s production and R&amp;D will remain in Taiwan. That leaves the island’s infrastructure and workforce capacity directly connected to global availability of advanced processors and other high-value chips.</p>
+
+
+
+<p class="wp-block-paragraph">The immediate effect is not a confirmed production interruption. The significance lies in the constraints that could limit how quickly new capacity can be brought online if demand continues to increase. Government investment in water infrastructure and measures to attract foreign technical workers may reduce those constraints, but neither addresses the time required to build additional infrastructure or develop experienced semiconductor manufacturing staff.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>ATGBICS publishes new white paper on obsolescence management strategy for network connectivity</title>
+		<link>https://www.astutegroup.com/news/general/atgbics-publishes-new-white-paper-on-obsolescence-management-strategy-for-network-connectivity/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Thu, 13 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[General]]></category>
+		<category><![CDATA[Aerospace]]></category>
+		<category><![CDATA[Defence]]></category>
+		<category><![CDATA[Industrial]]></category>
+		<category><![CDATA[Astute News]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59981</guid>
+
+					<description><![CDATA[ATGBICS, a franchised Astute manufacturer specialising in mission-critical network connectivity components, has released a white paper, "Strategic Approaches to Obsolescence Management in Network Connectivity," addressing how OEMs and integrators in defence, aerospace and industrial markets can plan for component end-of-life risk on long-lifecycle programmes.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">ATGBICS, a franchised Astute manufacturer specialising in mission-critical network connectivity components, has released a white paper, &#8220;Strategic Approaches to Obsolescence Management in Network Connectivity,&#8221; addressing how OEMs and integrators in defence, aerospace and industrial markets can plan for component end-of-life risk on long-lifecycle programmes.</p>
+
+
+
+<p class="wp-block-paragraph">Obsolescence remains one of the most persistent cost and schedule risks on multi-decade defence and aerospace platforms, where a connector or cable assembly can outlive its original semiconductor or passive component supply chain many times over. ATGBICS&#8217;s paper sets out a structured approach to anticipating and managing this risk across the network connectivity layer specifically — an area that often receives less proactive lifecycle planning than the active electronics it supports.</p>
+
+
+
+<p class="wp-block-paragraph">For engineers and programme managers, the paper is a useful reference point for building — or auditing — an obsolescence management plan, particularly for platforms already committed to a specific connector or cabling architecture with limited redesign headroom. For procurement and supply chain teams, it reinforces the case for early engagement with franchised distribution partners who can flag end-of-life notices and qualify alternates before a shortage becomes a production-stopping event.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Astute, as a franchised ATGBICS partner, can support customers applying this framework to their own bills of materials — identifying at-risk connectivity parts and sourcing qualified alternates ahead of end-of-life.</p>
+
+
+
+<p class="wp-block-paragraph">Next step: request the full white paper <a href="https://www.astutegroup.com/services/franchise-electronics/franchise-lines/atgbics/">via Astute</a> or directly from ATGBICS to review the framework against your own platform&#8217;s connectivity BOM.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Co-Packaged Optics Reshape AI Chip Supply Chains</title>
+		<link>https://www.astutegroup.com/news/general/co-packaged-optics-reshape-ai-chip-supply-chains/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Wed, 12 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59946</guid>
+
+					<description><![CDATA[AI data-centre expansion is increasing demand for both advanced semiconductors and co-packaged optics (CPO), with chips already accounting for more than 95% of the value of a leading AI server rack. At the same time, Yole Group expects the CPO photonics packaging market to approach $5 billion by 2031 as higher bandwidth requirements push optical engines closer to GPUs and switch ASICs.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>AI rack costs put semiconductor supply under pressure</em></p>
+
+
+
+<p class="wp-block-paragraph">AI data-centre expansion is increasing demand for both advanced semiconductors and co-packaged optics (CPO), with chips already accounting for more than 95% of the value of a leading AI server rack. At the same time, Yole Group expects the CPO photonics packaging market to approach $5 billion by 2031 as higher bandwidth requirements push optical engines closer to GPUs and switch ASICs.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.yolegroup.com/press-release/co-packaged-optics-powering-the-next-wave-of-ai-infrastructures/" target="_blank" rel="noreferrer noopener">Yole Group&#8217;s</a> analysis identifies CPO as a response to the bandwidth and energy constraints emerging in large AI infrastructure. The technology integrates optical engines closer to switch ASICs and GPUs using advanced packaging approaches including 2.5D and 3D integration. Yole says these architectures can increase bandwidth density while improving energy efficiency.</p>
+
+
+
+<p class="wp-block-paragraph">The manufacturing requirements are more demanding than those of conventional pluggable optical modules. Yole identifies hybrid bonding, heterogeneous integration and fibre-to-chip coupling as important technologies for scaling CPO production. Precise optical alignment is also critical because assembly tolerances can affect coupling efficiency, yield and production scalability.</p>
+
+
+
+<p class="wp-block-paragraph">Raphaël Mermet-Lyaudoz, Technology &amp; Market Analyst at Yole Group, said: “Co-packaged optics is reaching a key inflection point, driven by both bandwidth scaling needs and energy efficiency requirements.”</p>
+
+
+
+<p class="wp-block-paragraph">Yole&#8217;s wider photonics packaging analysis puts the total market at $4.5 billion today and forecasts growth to $14.4 billion by 2031, with CPO and optical transceivers providing major sources of demand. The research firm describes the sector as entering a “structural growth phase”.</p>
+
+
+
+<p class="wp-block-paragraph">The supply-chain exposure extends well beyond GPUs. A June 2026 SIA-Deloitte report, covered by <a href="https://www.ept.ca/semiconductors-account-for-95-of-an-ai-data-server-racks-value/" target="_blank" rel="noreferrer noopener">Electronic Products &amp; Technology</a>, found that semiconductors represent more than 95% of the content value of a leading AI server rack and more than half of the capital expenditure required to build and operate an AI data centre.</p>
+
+
+
+<p class="wp-block-paragraph">A single rack contains more than 4,500 packaged chips and approximately 20,000 individual dies. The semiconductor content spans AI accelerators, ASICs, FPGAs, CPUs, DPUs, networking devices, HBM, DRAM, SRAM, NAND flash, power chips, transceivers, controllers and sensors.</p>
+
+
+
+<p class="wp-block-paragraph">“The future of AI will be determined by the full array of semiconductor technologies that power it,” said John Neuffer, president and CEO of the Semiconductor Industry Association.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The combination of semiconductor intensity and CPO adoption places greater emphasis on advanced packaging capacity. AI systems require the coordinated availability of processors, memory, networking silicon, optical components and packaging processes; a shortfall in one category can delay completion of the wider system.</p>
+
+
+
+<p class="wp-block-paragraph">SIA and Deloitte estimate that more than $4 trillion will be invested in new AI data-centre infrastructure through 2028, with up to $2.8 trillion directed towards semiconductors. They also forecast annual semiconductor revenue from AI data centres could exceed $1.2 trillion by 2028.</p>
+
+
+
+<p class="wp-block-paragraph">For CPO suppliers, the commercial challenge is not limited to optical component output. Hybrid bonding, heterogeneous integration, fibre coupling, thermal management, testing and qualification all become part of the manufacturing chain. Yole&#8217;s analysis identifies manufacturing scalability and advanced packaging implementation among the remaining barriers to wider CPO deployment.</p>
+
+
+
+<p class="wp-block-paragraph">As AI rack architectures move towards higher bandwidth and greater semiconductor content, procurement exposure is therefore spreading from compute silicon into memory, networking, photonics and advanced packaging. The resulting demand is likely to keep semiconductor and photonics manufacturing capacity under pressure as data-centre investment expands through 2028 and CPO moves towards broader commercial deployment.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>AI Server Demand Tightens Memory Supply as Capex Tops $1trn</title>
+		<link>https://www.astutegroup.com/news/memory-shortages/ai-server-demand-tightens-memory-supply-as-capex-tops-1trn/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Mon, 10 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[Memory Shortages]]></category>
+		<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59949</guid>
+
+					<description><![CDATA[The global server market reached $122.6 billion in vendor revenue in the first quarter of 2026, up 30.4% year on year, while datacentre capital expenditure is now forecast to exceed $1 trillion for the full year. The combination of sustained AI infrastructure spending and constrained DRAM and NAND flash supply is extending delivery pressure beyond accelerated servers into conventional systems.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>Server shortages put DRAM and NAND at the centre of AI infrastructure</em></p>
+
+
+
+<p class="wp-block-paragraph">The global server market reached $122.6 billion in vendor revenue in the first quarter of 2026, up 30.4% year on year, while datacentre capital expenditure is now forecast to exceed $1 trillion for the full year. The combination of sustained AI infrastructure spending and constrained DRAM and NAND flash supply is extending delivery pressure beyond accelerated servers into conventional systems.</p>
+
+
+
+<p class="wp-block-paragraph">According to <a href="https://www.idc.com/resource-center/blog/ai-infrastructure-spending-holds-near-90-billion-in-q1-2026-as-arm-overtakes-x86-in-accelerated-servers-2026-forecast-raised-to-497-billion/" target="_blank" rel="noreferrer noopener">IDC&#8217;s Worldwide Quarterly Server Tracker</a>, AI infrastructure investment by hyperscalers and large cloud service providers remains at a scale that shows no sign of plateauing. At the same time, the non-accelerated server segment is facing supply constraints, with memory availability limiting near-term shipment volumes despite strong order pipelines.</p>
+
+
+
+<p class="wp-block-paragraph">IDC reported that non-x86 server revenue reached $58.7 billion in Q1, an increase of 107.6% year on year and equivalent to 47.9% of the total market. By comparison, x86 server revenue fell 2.9% to $63.9 billion as component shortages restricted shipments. GPU-accelerated servers generated $68.9 billion, up 24.8%, while other accelerated systems based on ASICs and FPGAs increased 122.1% to $17.7 billion.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><a href="https://www.astutegroup.com/services/global-sourcing/memory-offer/">We help you source memory stock</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The supply imbalance is increasingly being driven by where memory manufacturers allocate production capacity. IDC said component availability, particularly DRAM and NAND flash, is limiting near-term shipment volumes even though demand remains strong. The result is a server market in which revenue growth can continue while unit shipments are restricted by the availability and price of critical components.</p>
+
+
+
+<p class="wp-block-paragraph">IDC research director Juan Seminara described the situation directly: “Companies aren’t pulling back from infrastructure investment; they’re just not getting servers as fast as they need them.”</p>
+
+
+
+<p class="wp-block-paragraph">Memory allocation is also affecting manufacturers outside the AI server segment. Conventional servers, enterprise systems and storage products compete for memory capacity with higher-margin products used in AI infrastructure. This puts pressure on bill-of-materials costs while creating a risk that otherwise complete systems cannot ship because a relatively small number of memory components are unavailable.</p>
+
+
+
+<p class="wp-block-paragraph">IDC expects elevated memory and NAND pricing to persist through at least the first half of 2027, with supply normalisation progressing as new fabrication capacity comes online.</p>
+
+
+
+<p class="wp-block-paragraph">The demand side of the market is being reinforced by rapidly increasing datacentre investment. <a href="https://www.electronicsweekly.com/news/business/datacentre-capex-2026-06/?utm_source=chatgpt.com" target="_blank" rel="noreferrer noopener">Electronics Weekly</a> reported in June that Dell’Oro had raised its 2026 datacentre capex forecast to more than $1 trillion, as hyperscale AI deployments accelerate alongside investment in general-purpose infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">The spending extends beyond processors and accelerators. AI clusters require high-performance networking, storage, memory, power infrastructure and cooling equipment, increasing demand across several layers of the electronics supply chain. Dell’Oro has previously identified accelerated servers as a major share of datacentre infrastructure spending, while supporting infrastructure such as racks, storage and networking continues to receive substantial investment.</p>
+
+
+
+<p class="wp-block-paragraph">The first-quarter server figures show how quickly that investment is reaching equipment suppliers. GPU-accelerated servers alone represented more than half of worldwide server vendor revenue during the quarter, while non-GPU accelerated systems grew at more than four times the rate of the overall market.</p>
+
+
+
+<p class="wp-block-paragraph">The immediate constraint is no longer simply demand for servers. Component availability is becoming the limiting factor for production volumes, particularly where manufacturers require large quantities of DRAM and NAND flash.</p>
+
+
+
+<p class="wp-block-paragraph">IDC expects supply conditions to improve during 2027 as additional semiconductor manufacturing capacity becomes available. Until then, elevated memory prices and restricted availability could continue to affect server build schedules, particularly for systems outside the highest-priority AI infrastructure programmes.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The distinction between accelerated and conventional computing is also becoming less clear. AI inference workloads increasingly require general-purpose compute and storage alongside dedicated accelerators, extending the memory requirement across more system configurations. <a href="https://www.trendforce.com/presscenter/news/20260120-12887.html" target="_blank" rel="noreferrer noopener">TrendForce</a> similarly expects general-purpose server procurement to increase as cloud providers expand infrastructure for inference workloads.</p>
+
+
+
+<p class="wp-block-paragraph">For manufacturers, the combination of record datacentre investment and constrained memory supply creates a two-sided pressure on production planning: demand supports higher server volumes, but component availability determines how quickly those systems can be built. With datacentre capex already above the $1 trillion mark for 2026 and IDC forecasting elevated memory pricing into 2027, supply conditions are likely to remain a material constraint on server shipments even as AI infrastructure spending continues to expand.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Tight DRAM Capacity Raises Procurement Risks for Standard Memory</title>
+		<link>https://www.astutegroup.com/news/memory-shortages/tight-dram-capacity-raises-procurement-risks-for-standard-memory/</link>
+		
+		<dc:creator><![CDATA[Callum Sharman]]></dc:creator>
+		<pubDate>Fri, 07 Aug 2026 07:00:00 +0000</pubDate>
+				<category><![CDATA[Memory Shortages]]></category>
+		<category><![CDATA[General]]></category>
+		<category><![CDATA[Industry News]]></category>
+		<category><![CDATA[Market Intel]]></category>
+		<guid isPermaLink="false">https://www.astutegroup.com/?p=59934</guid>
+
+					<description><![CDATA[Artificial intelligence infrastructure demand is changing the structure of the memory market, reducing the availability of conventional DRAM while strengthening pricing across multiple memory categories. New analysis published by Electronics Weekly and TrendForce indicates that suppliers continue to prioritise high-bandwidth memory (HBM) production, leaving less manufacturing capacity available for standard DRAM products used in PCs, industrial equipment and embedded systems.]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>AI memory demand reshapes DRAM supply and pricing through 2027</em></p>
+
+
+
+<p class="wp-block-paragraph">Artificial intelligence infrastructure demand is changing the structure of the memory market, reducing the availability of conventional DRAM while strengthening pricing across multiple memory categories. New analysis published by Electronics Weekly and TrendForce indicates that suppliers continue to prioritise high-bandwidth memory (HBM) production, leaving less manufacturing capacity available for standard DRAM products used in PCs, industrial equipment and embedded systems.</p>
+
+
+
+<p class="wp-block-paragraph">The result is a memory market where contract prices remain firm, inventories are constrained and production planning increasingly depends on long-term supply agreements rather than spot purchases. Memory vendors continue allocating wafer capacity towards products offering higher margins for AI server deployments, limiting flexibility elsewhere in the market.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><a href="https://www.astutegroup.com/services/global-sourcing/memory-offer/">We help you source memory stock</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">According to <a href="https://www.trendforce.com/presscenter/news/20260616-13102.html" target="_blank" rel="noreferrer noopener">TrendForce</a>, the rapid expansion of AI inference workloads is increasing demand for both HBM and server DRAM. The analyst said efficient management of AI memory has become critical because &#8220;KV cache management has become critical to AI inference performance.&#8221; That requirement is increasing consumption of premium memory devices while restricting production of mainstream DRAM.</p>
+
+
+
+<p class="wp-block-paragraph">TrendForce also noted that CPU-to-GPU ratios inside AI server platforms are rising, increasing total server memory requirements. The organisation forecasts the global memory market could exceed US$1.28 trillion in 2027 after substantially raising previous estimates.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.electronicsweekly.com/news/change-of-pattern-as-ai-cycle-hits-memory-market-2026-06/" target="_blank" rel="noreferrer noopener">Electronics Weekly</a> reported that the traditional cyclical behaviour of the memory industry is changing as AI infrastructure investment replaces consumer electronics as the primary demand driver. The publication described the current market as a &#8220;change of pattern&#8221; driven by sustained AI investment rather than short-term inventory corrections.</p>
+
+
+
+<p class="wp-block-paragraph">TrendForce expects suppliers to retain pricing power because additional fabrication capacity requires years to reach volume production. Existing fabs continue diverting manufacturing resources towards HBM and enterprise products, restricting supply for commodity DRAM and NAND used across wider electronics markets.</p>
+
+
+
+<p class="wp-block-paragraph">The analyst said &#8220;prices are set to rise further&#8221; as the supply deficit persists. It also expects conventional DRAM contract pricing to remain supported while enterprise memory products receive priority allocation.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Stay ahead on electronics news</strong></p>
+
+
+
+<p class="wp-block-paragraph">Join the <a href="https://www.astutegroup.com/newsletter-sign-up/">electronics industry Astute Engineer newsletter</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Manufacturers producing industrial computers, networking equipment, communications hardware and embedded electronics face continued exposure to memory cost inflation where designs rely on standard DDR memory rather than premium AI-focused devices. Component sourcing strategies increasingly favour forward purchasing and negotiated allocation agreements over shorter procurement cycles.</p>
+
+
+
+<p class="wp-block-paragraph">Longer qualification periods for alternative memory suppliers also limit flexibility when allocations tighten, particularly for products with extended lifecycle requirements.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.linkedin.com/in/damiansemple/" target="_blank" rel="noreferrer noopener">Damian Semple</a>, Franchise Marketing Manager, comments: “The distinction between AI memory and standard memory is becoming less meaningful from a sourcing perspective because both compete for the same manufacturing resources. Early engagement with authorised distribution partners can help secure continuity of supply before allocation constraints affect production schedules.”</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>
