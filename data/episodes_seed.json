@@ -133,5 +133,140 @@
     "peak_date": null,
     "price_delta_pct": 90,
     "source_doc": "https://info.fusionww.com/blog/the-greensheet-june-2026"
+  },
+  {
+    "episode_id": "mlcc-shortage-2021",
+    "mpn_pattern": null,
+    "category": "MLCC",
+    "onset_date": "2021-03-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.fusionww.com/insights/blog/fire-at-walsin-plant-renews-concerns-over-mlcc-shortages"
+  },
+  {
+    "episode_id": "chip-resistor-shortage-2021",
+    "mpn_pattern": null,
+    "category": "chip_resistor",
+    "onset_date": "2021-03-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://en.iclabcn.com/134.html"
+  },
+  {
+    "episode_id": "abf-substrate-shortage-2021",
+    "mpn_pattern": null,
+    "category": "ABF_substrate",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.sourcengine.com/blog/worsening-abf-substrate-shortfall-could-extend-global-chip-shortage-beyond-2023"
+  },
+  {
+    "episode_id": "silicon-wafer-shortage-2021",
+    "mpn_pattern": null,
+    "category": "silicon_wafer",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": 10,
+    "source_doc": "https://easybom.com/blog/a/global-semiconductor-silicon-wafers-enter-the-golden-period-as-production-capacity-is-booked-five-years-in-advance"
+  },
+  {
+    "episode_id": "mosfet-shortage-2021",
+    "mpn_pattern": null,
+    "category": "MOSFET",
+    "onset_date": "2021-07-01",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://info.fusionww.com/resources/the-greensheet-2021-2august-0"
+  },
+  {
+    "episode_id": "pmic-shortage-2021",
+    "mpn_pattern": null,
+    "category": "PMIC",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": 10,
+    "source_doc": "https://www.trendforce.com/news/2021/12/06/2021-annual-global-power-management-ic-prices-jump-10-supply-remains-tight-for-1h22-says-trendforce/"
+  },
+  {
+    "episode_id": "fpga-xilinx-shortage-2021-22",
+    "mpn_pattern": null,
+    "category": "FPGA",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://info.fusionww.com/resources/the-greensheet-2021-0december"
+  },
+  {
+    "episode_id": "wifi-bluetooth-module-shortage-2021",
+    "mpn_pattern": null,
+    "category": "wifi_bluetooth_module",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://info.fusionww.com/resources/the-greensheet-may-2021"
+  },
+  {
+    "episode_id": "connector-shortage-2021",
+    "mpn_pattern": null,
+    "category": "connector",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.semimedia.cc/te-issues-price-increase-notice/"
+  },
+  {
+    "episode_id": "led-driver-ic-shortage-2021",
+    "mpn_pattern": null,
+    "category": "LED_driver_IC",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.allightled.com/info/led-driver-ic-demand-increases-60146767.html"
+  },
+  {
+    "episode_id": "gddr6-hbm-shortage-2023-24",
+    "mpn_pattern": null,
+    "category": "memory",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.trendforce.com/presscenter/news/20240108-11988.html"
+  },
+  {
+    "episode_id": "sic-shortage-2021-22",
+    "mpn_pattern": null,
+    "category": "power_semiconductor",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.eenewseurope.com/en/bosch-faces-capacity-crunch-for-sic-power-chips/"
+  },
+  {
+    "episode_id": "intel-cpu-shortage-2018-19",
+    "mpn_pattern": null,
+    "category": "CPU",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.tomshardware.com/news/14nm-processor-intel-shortage-9000-series,37746.html"
+  },
+  {
+    "episode_id": "qualcomm-chipset-shortage-2021",
+    "mpn_pattern": null,
+    "category": "mobile_SOC",
+    "onset_date": null,
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://counterpointresearch.com/en/insights/android-smartphone-soc-market-2021"
+  },
+  {
+    "episode_id": "japan-earthquake-tsmc-disruption-2024",
+    "mpn_pattern": null,
+    "category": "production_disruption",
+    "onset_date": "2024-08-08",
+    "peak_date": null,
+    "price_delta_pct": null,
+    "source_doc": "https://www.trendforce.com/news/2024/08/09/news-tsmc-reports-no-major-damage-to-kumamoto-plant-after-7-1-magnitude-earthquake-near-kyushu-japan"
   }
 ]
