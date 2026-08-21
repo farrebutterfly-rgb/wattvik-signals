@@ -1,0 +1,3 @@
+rfq_id,datum,riktning,mpn,tillverkare,kategori,kvantitet,offererat_styckpris,valuta,ledtid_dagar,offert_giltig_till,leverantor_kund,auktoriserad_kanal,utfall,vunnet_pris,anteckning
+RFQ-0001,2026-08-21,IN,STM32H723ZGT6,STMicroelectronics,MCU,25,182.50,SEK,140,2026-09-04,Electrokit,JA,OFFERT_MOTTAGEN,,HolgerAI VIB produktions-BOM
+RFQ-0002,2026-08-21,IN,VL53L0X,STMicroelectronics,SENSOR,10,219.00,SEK,2,,Electrokit,JA,KOPT,219.00,HAI-DEMO-001 referensrad

@@ -1,0 +1,18 @@
+# Hemligheter och miljö
+.env
+*.local
+
+# Kördata
+logs/*.log
+data/pgdata/
+data/pcn_archive/
+data/*.sqlite
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
