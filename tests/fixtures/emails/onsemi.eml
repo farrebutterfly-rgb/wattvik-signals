@@ -1,0 +1,11 @@
+From: pcn@onsemi.com
+To: signals@example.se
+Subject: PCN 26-0812: NCV7351 datasheet correction
+Date: Fri, 21 Aug 2026 07:12:00 +0200
+Message-ID: <on-1@onsemi.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear customer,
+Details: https://example-pcn.local/onsemi/26-0812.pdf
+This notice follows JESD46. Full body text must never reach public_signal.

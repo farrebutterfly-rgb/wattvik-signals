@@ -10,6 +10,12 @@ LOG="logs/ingest-${TS}.log"
 
 {
   echo "=== $(date -Iseconds) start ==="
+  # PCN/EOL via e-post först (när IMAP är konfigurerat)
+  if [ -n "${KRETS_IMAP_HOST:-}" ]; then
+    "$HOME/krets/.venv/bin/python" -m krets email-ingest >> "$LOG" 2>&1
+  else
+    echo "IMAP ej konfigurerat — hoppar över email-ingest" >> "$LOG"
+  fi
   "$HOME/krets/.venv/bin/python" -m krets ingest >> "$LOG" 2>&1
   RC=$?
   echo "=== $(date -Iseconds) done rc=$RC ==="

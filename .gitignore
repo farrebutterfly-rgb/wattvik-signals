@@ -6,7 +6,10 @@
 logs/*.log
 data/pgdata/
 data/pcn_archive/
+data/mail_archive/
 data/*.sqlite
+backups/
+digests/
 
 # Python
 .venv/

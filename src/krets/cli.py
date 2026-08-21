@@ -5,6 +5,7 @@ import argparse
 import logging
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 from .config import log_dir
 
@@ -34,10 +35,20 @@ def main(argv: list[str] | None = None) -> int:
     p_rfq = sub.add_parser("rfq-import", help="Importera RFQ-logg (CSV enligt KRETS_RFQ-logg_mall)")
     p_rfq.add_argument("csv_path")
 
+    p_uni = sub.add_parser("universe-import", help="Importera universe från CSV")
+    p_uni.add_argument("csv_path")
+
     p_ep = sub.add_parser("seed-episodes", help="Ladda episodbiblioteket från JSON-seed")
     p_ep.add_argument("--file", default="data/episodes_seed.json")
 
+    p_email = sub.add_parser("email-ingest", help="Hämta PCN/EOL från dedikerad inkorg (IMAP eller --from-dir)")
+    p_email.add_argument("--from-dir", type=Path, help="Läs .eml-filer från katalog istället för IMAP")
+
     sub.add_parser("sources", help="Lista källor och deras status")
+    sub.add_parser("status", help="Visa driftstatus för KRETS")
+
+    p_digest = sub.add_parser("digest", help="Generera veckosammanfattning av signaler")
+    p_digest.add_argument("--days", type=int, default=7, help="Antal dagar bakåt")
 
     args = p.parse_args(argv)
 
@@ -81,6 +92,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"RFQ-import: {res.inserted} infogade, {res.duplicates} dubbletter, {res.rejected} avvisade")
         return 0
 
+    if args.cmd == "universe-import":
+        from .universe_ingest import import_csv
+        conn = get_conn()
+        try:
+            res = import_csv(args.csv_path, conn)
+        finally:
+            conn.close()
+        for r in res.results:
+            if r.status == "rejected":
+                print(f"  {r.mpn or '?'}: AVVISAD — {'; '.join(r.errors)}")
+        print(f"Universe-import: {res.inserted} infogade, {res.duplicates} dubbletter, {res.rejected} avvisade")
+        return 0
+
     if args.cmd == "seed-episodes":
         from .episodes import seed_episodes
         conn = get_conn()
@@ -89,6 +113,26 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             conn.close()
         print(f"Episoder: {inserted} infogade, {dupes} dubbletter")
+        return 0
+
+    if args.cmd == "email-ingest":
+        from .sources.email_ingest import run_email_ingest
+        stats = run_email_ingest(from_dir=args.from_dir)
+        print(
+            f"email-ingest: {stats['seen']} mejl, {stats['archived']} arkiverade, "
+            f"{stats['skipped_dup']} dubbletter, {stats['unrouted']} okända, "
+            f"{stats['signals']} signaler, {stats['inserted']} nya rader"
+        )
+        return 0
+
+    if args.cmd == "status":
+        from .status import print_status
+        print_status()
+        return 0
+
+    if args.cmd == "digest":
+        from .digest import print_digest
+        print_digest(days=args.days)
         return 0
 
     return 1

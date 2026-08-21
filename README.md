@@ -36,14 +36,30 @@ tooling. Kör från `release`-branchen; `main` får endast mergeas med godkänna
    ```bash
    uv run python -m krets ingest
    ```
-5. Importera RFQ-mallen:
+5. Hämta PCN/EOL via e-post (IMAP kräver `KRETS_IMAP_*`, annars `--from-dir`):
+   ```bash
+   uv run python -m krets email-ingest --from-dir data/mail_inbox
+   ```
+6. Importera RFQ-mallen:
    ```bash
    uv run python -m krets rfq-import KRETS_RFQ-logg_mall.csv
    ```
-6. Seeda episoder:
+7. Importera universe:
    ```bash
-   uv run python -m krets seed-episodes
+   uv run python -m krets universe-import KRETS_universe_mall.csv
    ```
+8. Se driftstatus:
+   ```bash
+   uv run python -m krets status
+   ```
+9. Generera veckodigest:
+   ```bash
+   uv run python -m krets digest
+   ```
+10. Seeda episoder:
+    ```bash
+    uv run python -m krets seed-episodes
+    ```
 
 ## Daglig drift
 

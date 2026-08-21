@@ -1,0 +1,11 @@
+From: pcn@list.ti.com
+To: signals@example.se
+Subject: End of Life notification: TPS54331DR
+Date: Fri, 21 Aug 2026 07:12:00 +0200
+Message-ID: <ti-1@list.ti.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear customer,
+Details: https://example-pcn.local/ti/eol-tps54331.pdf
+This notice follows JESD46. Full body text must never reach public_signal.
