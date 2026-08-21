@@ -44,11 +44,18 @@ def main(argv: list[str] | None = None) -> int:
     p_email = sub.add_parser("email-ingest", help="Hämta PCN/EOL från dedikerad inkorg (IMAP eller --from-dir)")
     p_email.add_argument("--from-dir", type=Path, help="Läs .eml-filer från katalog istället för IMAP")
 
+    p_match = sub.add_parser("match", help="Träffmotor: korsreferera MPN mot universe/signal/episode")
+    p_match.add_argument("csv_path", help="CSV med 'mpn'-kolumn")
+    p_match.add_argument("--days", type=int, default=30, help="Dagar bakåt för signaler")
+
     sub.add_parser("sources", help="Lista källor och deras status")
     sub.add_parser("status", help="Visa driftstatus för KRETS")
 
     p_digest = sub.add_parser("digest", help="Generera veckosammanfattning av signaler")
     p_digest.add_argument("--days", type=int, default=7, help="Antal dagar bakåt")
+
+    sub.add_parser("retag", help="Tagga om alla signaler i signal_tag (aldrig UPDATE)")
+    sub.add_parser("sync-lovable", help="Synka public_signal till Lovable Cloud")
 
     args = p.parse_args(argv)
 
@@ -125,6 +132,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if args.cmd == "match":
+        from .match import print_matches
+        print_matches(args.csv_path, args.days)
+        return 0
+
     if args.cmd == "status":
         from .status import print_status
         print_status()
@@ -134,5 +146,13 @@ def main(argv: list[str] | None = None) -> int:
         from .digest import print_digest
         print_digest(days=args.days)
         return 0
+
+    if args.cmd == "retag":
+        from .signal_tag import cli_retag
+        return cli_retag()
+
+    if args.cmd == "sync-lovable":
+        from .sync.lovable_push import main as sync_main
+        return sync_main()
 
     return 1

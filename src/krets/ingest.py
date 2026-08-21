@@ -2,6 +2,7 @@
 
 Per källa: hämta → parsa → infoga (ON CONFLICT DO NOTHING) → logga.
 Ett källfel stoppar aldrig körningen — det loggas och larm-stubbas.
+Efter ingest: tagga alla signaler, kolla larmregler.
 """
 from __future__ import annotations
 
@@ -9,8 +10,9 @@ import logging
 from dataclasses import dataclass, field
 from datetime import date
 
-from .alerts import alert_stub
+from .alerts import check_and_fire
 from .db import get_conn, insert_signals
+from .signal_tag import tag_all_signals
 from .sources.base import fetch
 from .sources.parsers import PARSERS
 from .sources.registry import active_sources
@@ -57,7 +59,12 @@ def run_ingest(only: list[str] | None = None, today: date | None = None) -> Inge
             except Exception as exc:  # noqa: BLE001 — källfel stoppar aldrig körningen
                 res.error = f"{type(exc).__name__}: {exc}"
                 log.error("%s: FEL %s", src.name, res.error)
-                alert_stub(f"källa {src.name} misslyckades {today}: {res.error}")
+
+        # Taggning + larmstubb (aldrig UPDATE)
+        tagged = tag_all_signals(conn)
+        log.info("signal_tag: %d nya taggar", tagged)
+        fired = check_and_fire(conn, since_days=1)
+        log.info("alerts: %s", fired)
     finally:
         conn.close()
     return result

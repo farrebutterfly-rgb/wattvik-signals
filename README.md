@@ -56,7 +56,19 @@ tooling. Kör från `release`-branchen; `main` får endast mergeas med godkänna
    ```bash
    uv run python -m krets digest
    ```
-10. Seeda episoder:
+10. Taggna om signaler:
+    ```bash
+    uv run python -m krets retag
+    ```
+11. Korsreferera MPN mot universe/signal/episode:
+    ```bash
+    uv run python -m krets match min_bom.csv
+    ```
+12. Synka public_signal till Lovable Cloud:
+    ```bash
+    uv run python -m krets sync-lovable
+    ```
+13. Seeda episoder:
     ```bash
     uv run python -m krets seed-episodes
     ```

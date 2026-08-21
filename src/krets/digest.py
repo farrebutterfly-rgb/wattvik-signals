@@ -2,7 +2,9 @@
 
 Genererar en rapport för de senaste 7 dagarna:
 - nya signaler per källa
-- EOL/PCN-träffar mot universe (MPN-match)
+- taggfördelning
+- EOL/PCN-träffar mot universe (MPN)
+- price_hike-träffar mot universe (MPN)
 """
 from __future__ import annotations
 
@@ -32,28 +34,41 @@ def generate_digest(days: int = 7, out_dir: Path | None = None) -> Path:
         (since,),
     )
 
-    # 2) MPN-hits mot universe för pcn/eol
-    hits = _rows(
+    # 2) taggar
+    per_tag = _rows(
         conn,
         """
-        SELECT ps.source, ps.sig_date, ps.kind, ps.mpn_hint, ps.title, ps.url
+        SELECT st.tag, COUNT(*) FROM signal_tag st
+        JOIN public_signal ps ON st.sig_date = ps.sig_date AND st.source = ps.source AND st.url = ps.url
+        WHERE ps.sig_date >= %s
+        GROUP BY st.tag ORDER BY COUNT(*) DESC
+        """,
+        (since,),
+    )
+
+    # 3) PCN/EOL MPN-hits mot universe
+    pcn_eol_hits = _rows(
+        conn,
+        """
+        SELECT ps.source, ps.sig_date, st.tag, ps.mpn_hint, ps.title, ps.url
         FROM public_signal ps
+        JOIN signal_tag st ON ps.sig_date = st.sig_date AND ps.source = st.source AND ps.url = st.url
         JOIN universe u ON ps.mpn_hint = u.mpn
-        WHERE ps.sig_date >= %s AND ps.kind IN ('pcn','eol')
+        WHERE ps.sig_date >= %s AND st.tag IN ('pcn','eol')
         ORDER BY ps.sig_date DESC, ps.source
         """,
         (since,),
     )
 
-    # 3) kategorihits mot universe (om mpn inte matchade men category_hint gjorde det)
-    cat_hits = _rows(
+    # 4) price_hike MPN-hits mot universe
+    price_hike_hits = _rows(
         conn,
         """
-        SELECT ps.source, ps.sig_date, ps.kind, ps.category_hint, ps.title, ps.url
+        SELECT ps.source, ps.sig_date, ps.mpn_hint, ps.title, ps.url
         FROM public_signal ps
-        JOIN universe u ON ps.category_hint = u.category
-        WHERE ps.sig_date >= %s AND ps.kind IN ('pcn','eol')
-          AND (ps.mpn_hint IS NULL OR ps.mpn_hint NOT IN (SELECT mpn FROM universe))
+        JOIN signal_tag st ON ps.sig_date = st.sig_date AND ps.source = st.source AND ps.url = st.url
+        JOIN universe u ON ps.mpn_hint = u.mpn
+        WHERE ps.sig_date >= %s AND st.tag = 'price_hike'
         ORDER BY ps.sig_date DESC, ps.source
         """,
         (since,),
@@ -72,27 +87,31 @@ def generate_digest(days: int = 7, out_dir: Path | None = None) -> Path:
     for source, kind, n in per_source:
         lines.append(f"| {source} | {kind or ''} | {n} |")
 
-    lines.extend(["", "## PCN/EOL-träffar mot universe (MPN)", ""])
-    if hits:
-        lines.append("| Källa | Datum | Kind | MPN | Titel |")
-        lines.append("|--------|-------|------|-----|-------|")
-        for source, sig_date, kind, mpn, title, url in hits:
-            title = (title or "")[:60]
-            link = f"[{title}]({url})" if url else title
-            lines.append(f"| {source} | {sig_date} | {kind} | {mpn} | {link} |")
-    else:
-        lines.append("Inga MPN-träffar denna period.")
+    lines.extend(["", "## Taggfördelning", "", "| Tagg | Antal |", "|------|-------|"])
+    for tag, n in per_tag:
+        lines.append(f"| {tag} | {n} |")
 
-    lines.extend(["", "## PCN/EOL-träffar mot universe (kategori)", ""])
-    if cat_hits:
-        lines.append("| Källa | Datum | Kind | Kategori | Titel |")
-        lines.append("|--------|-------|------|----------|-------|")
-        for source, sig_date, kind, cat, title, url in cat_hits:
+    lines.extend(["", "## PCN/EOL-träffar mot universe (MPN)", ""])
+    if pcn_eol_hits:
+        lines.append("| Källa | Datum | Tagg | MPN | Titel |")
+        lines.append("|--------|-------|------|-----|-------|")
+        for source, sig_date, tag, mpn, title, url in pcn_eol_hits:
             title = (title or "")[:60]
             link = f"[{title}]({url})" if url else title
-            lines.append(f"| {source} | {sig_date} | {kind} | {cat} | {link} |")
+            lines.append(f"| {source} | {sig_date} | {tag} | {mpn} | {link} |")
     else:
-        lines.append("Inga kategoriträffar denna period.")
+        lines.append("Inga PCN/EOL-träffar denna period.")
+
+    lines.extend(["", "## price_hike-träffar mot universe (MPN)", ""])
+    if price_hike_hits:
+        lines.append("| Källa | Datum | MPN | Titel |")
+        lines.append("|--------|-------|-----|-------|")
+        for source, sig_date, mpn, title, url in price_hike_hits:
+            title = (title or "")[:60]
+            link = f"[{title}]({url})" if url else title
+            lines.append(f"| {source} | {sig_date} | {mpn} | {link} |")
+    else:
+        lines.append("Inga price_hike-träffar denna period.")
 
     lines.append("")
     out.write_text("\n".join(lines), encoding="utf-8")

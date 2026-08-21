@@ -51,3 +51,28 @@ CREATE TABLE IF NOT EXISTS episode (   -- facitbibliotek för S4
   price_delta_pct numeric,             -- NULL om ej dokumenterat — gissa aldrig
   source_doc      text                 -- länk/citat till publik dokumentation
 );
+
+-- Härledda taggar, aldrig UPDATE på public_signal
+CREATE TABLE IF NOT EXISTS signal_tag (
+  sig_date      date NOT NULL,
+  source        text NOT NULL,
+  url           text NOT NULL,
+  tag           text NOT NULL,
+  rule_version  text NOT NULL,
+  created_at    timestamptz DEFAULT now(),
+  PRIMARY KEY (sig_date, source, url, tag),
+  FOREIGN KEY (sig_date, source, url) REFERENCES public_signal(sig_date, source, url)
+    ON DELETE CASCADE
+);
+
+-- Larm som stubbas till logg; webhook-klart via SELECT/INSERT
+CREATE TABLE IF NOT EXISTS alerts_fired (
+  sig_date      date NOT NULL,
+  source        text NOT NULL,
+  url           text NOT NULL,
+  rule          text NOT NULL,
+  created_at    timestamptz DEFAULT now(),
+  PRIMARY KEY (sig_date, source, url, rule),
+  FOREIGN KEY (sig_date, source, url) REFERENCES public_signal(sig_date, source, url)
+    ON DELETE CASCADE
+);

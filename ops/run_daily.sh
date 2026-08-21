@@ -17,6 +17,8 @@ LOG="logs/ingest-${TS}.log"
     echo "IMAP ej konfigurerat — hoppar över email-ingest" >> "$LOG"
   fi
   "$HOME/krets/.venv/bin/python" -m krets ingest >> "$LOG" 2>&1
+  "$HOME/krets/.venv/bin/python" -m krets digest --days 7 >> "$LOG" 2>&1
+  "$HOME/krets/.venv/bin/python" -m krets sync-lovable >> "$LOG" 2>&1
   RC=$?
   echo "=== $(date -Iseconds) done rc=$RC ==="
 } >> logs/cron.log 2>&1
