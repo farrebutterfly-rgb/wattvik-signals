@@ -8,6 +8,7 @@ data/pgdata/
 data/pcn_archive/
 data/mail_archive/
 data/*.sqlite
+data/rfq_log.csv
 backups/
 digests/
 

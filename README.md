@@ -18,6 +18,8 @@ tooling. Kör från `release`-branchen; `main` får endast mergeas med godkänna
 
 ## Snabbstart (en kommandorad per steg)
 
+Se [ONBOARDING.md](ONBOARDING.md) för en icke-teknisk introduktion.
+
 1. Kopiera miljöfilen:
    ```bash
    cp .env.example .env

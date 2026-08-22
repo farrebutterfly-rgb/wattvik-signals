@@ -35,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rfq = sub.add_parser("rfq-import", help="Importera RFQ-logg (CSV enligt KRETS_RFQ-logg_mall)")
     p_rfq.add_argument("csv_path")
 
+    sub.add_parser("rfq-add", help="Lägg till RFQ interaktivt")
+
     p_uni = sub.add_parser("universe-import", help="Importera universe från CSV")
     p_uni.add_argument("csv_path")
 
@@ -98,6 +100,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  rad {r.row} ({r.rfq_id}): AVVISAD — {'; '.join(r.errors)}")
         print(f"RFQ-import: {res.inserted} infogade, {res.duplicates} dubbletter, {res.rejected} avvisade")
         return 0
+
+    if args.cmd == "rfq-add":
+        from .rfq_add import main as rfq_add_main
+        return rfq_add_main()
 
     if args.cmd == "universe-import":
         from .universe_ingest import import_csv

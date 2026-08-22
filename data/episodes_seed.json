@@ -9,15 +9,6 @@
     "source_doc": "https://www.electropages.com/blog/2021/05/semiconductor-shortage-see-it-yourself"
   },
   {
-    "episode_id": "mlcc-shortage-2018-murata-yageo",
-    "mpn_pattern": null,
-    "category": "MLCC",
-    "onset_date": "2018-04-01",
-    "peak_date": null,
-    "price_delta_pct": null,
-    "source_doc": "https://www.digitimes.com/news/a20180326PD202.html"
-  },
-  {
     "episode_id": "automotive-mcu-shortage-2021",
     "mpn_pattern": null,
     "category": "MCU",
