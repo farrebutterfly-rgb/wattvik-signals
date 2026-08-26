@@ -30,7 +30,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Installera beroenden
-        run: pip install -e ".[dev]"
+        run: |
+          pip install -e .
+          pip install pytest
       - name: Installera ruff
         run: pip install ruff
       - name: Migrera
