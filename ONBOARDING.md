@@ -4,6 +4,10 @@
 
 KRETS är vår egen signalbevakning för elektronikkomponenter. Den läser offentliga källor (tillverkar-PCN-listor, branschpress, RSS-flöden) och inkommande mejl från tillverkare. Allt sparas i en lokal databas. Syftet är att tidigt se EOL/PCN, prishöjningar och brister så vi kan varna kunder och göra bättre inköp.
 
+**Automatisk spegling till sajten**
+
+Varje morgon kl 06:10 synkas alla nya `public_signal`-rader automatiskt till Lovable Cloud (`krets-nolma.lovable.app`). Du behöver inte göra något manuellt — det sker som sista steg i det dagliga cron-jobbet. Vid 0 nya rader skickas ingenting.
+
 Systemet är uppdelat i tre lager:
 
 1. **Insamling** (`email-ingest`, `ingest`) — hämtar signaler.
@@ -71,7 +75,15 @@ uv run python -m krets match min_bom.csv
 
 CSV-filen behöver minst en kolumn som heter `mpn`. Output är fakta: "MPN X har en PCN-signal 2026-08-20 från ST". Ingen riskscore.
 
-### 7. Titta på senaste veckosammanfattningen
+### 7. Generera BOM-rapport för kund
+
+```bash
+uv run python -m krets bom-report min_bom.csv --out-dir reports/
+```
+
+Skapar `reports/bom-report-YYYY-MM-DD.html` + `.md`. Fristående HTML med design: cream-bakgrund, Instrument Serif-rubriker, mono för data. Per MPN: signaler (90 dagar) + historiska episoder. Rader utan träff listas under "Inga signaler". Sidfot: "PILOTRAPPORT — KRETS". Ingen riskscore, inga rekommendationer — endast dokumenterade observationer.
+
+### 8. Titta på senaste veckosammanfattningen
 
 ```bash
 uv run python -m krets digest --days 7
@@ -79,13 +91,13 @@ uv run python -m krets digest --days 7
 
 Skriver ut markdown och sparar i `digests/2026-08-22.md`.
 
-### 8. Synka till Lovable Cloud
+### 9. Synka till Lovable Cloud
 
 ```bash
 uv run python -m krets sync-lovable
 ```
 
-Pushar endast `public_signal` (det kunder får se). Utan `KRETS_LOVABLE_INGEST_URL` och `KRETS_INGEST_KEY` gör den ingenting.
+Pushar endast `public_signal` (det kunder får se). Utan `KRETS_LOVABLE_INGEST_URL` och `KRETS_INGEST_KEY` gör den ingenting. Körs automatiskt varje morgon kl 06:10 via cron; du behöver normalt inte köra den manuellt.
 
 ### 9. Kolla loggar
 
@@ -98,6 +110,7 @@ Pushar endast `public_signal` (det kunder får se). Utan `KRETS_LOVABLE_INGEST_U
 | `logs/email_errors.log` | Mejl som inte kunde tolkas |
 | `backups/` | Dagliga DB-dumpar + arkiv |
 | `digests/` | Veckosammanfattningar |
+| `reports/` | BOM-rapporter (HTML + markdown) |
 
 ---
 
@@ -137,6 +150,7 @@ Varje måndag morgon:
 
 ## Nästa steg som väntar på dig
 
-1. Sätt `KRETS_LOVABLE_INGEST_URL` och `KRETS_INGEST_KEY` i Lovable och i driftmaskinens `.env`.
-2. Skapa GitHub-org + repo och ge agenten remote-URL + token så `release` kan pushas.
-3. Registrera `signals@<domän>` på de sju PCN-tillverkarutskicken när vi är redo att aktivera dem.
+1. ~~Sätt `KRETS_LOVABLE_INGEST_URL` och `KRETS_INGEST_KEY` i Lovable och i driftmaskinens `.env`.~~ **KLART 2026-08-22.**
+2. ~~Säkerställ att Lovable-endpointen `/api/ingest` är deployad och svarar med JSON.~~ **KLART 2026-08-22.**
+3. Skapa GitHub-org + repo och ge agenten remote-URL + token så `release` kan pushas.
+4. Registrera `signals@<domän>` på de sju PCN-tillverkarutskicken när vi är redo att aktivera dem.

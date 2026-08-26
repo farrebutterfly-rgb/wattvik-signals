@@ -32,11 +32,28 @@ def load_seed(path: str | Path) -> list[dict]:
     return out
 
 
-def seed_episodes(conn: psycopg.Connection, path: str | Path) -> tuple[int, int]:
-    """Infoga episoder idempotent. Returnerar (infogade, dubbletter)."""
+def seed_episodes(conn: psycopg.Connection, path: str | Path, allow_prod: bool = False) -> dict:
+    """Synka episodbiblioteket från JSON-seed.
+
+    Kräver --allow-prod för att köras (säkerhetsmekanism).
+    INSERT nya episoder, DELETE borttagna. Aldrig UPDATE.
+    """
+    if not allow_prod:
+        return {"status": "blocked", "message": "Använd --allow-prod för att bekräfta synk mot denna databas."}
+
     episodes = load_seed(path)
-    inserted = dupes = 0
+    seed_ids = {ep["episode_id"] for ep in episodes}
+
     with conn.cursor() as cur:
+        # Ta bort episoder som inte längre finns i seed
+        cur.execute(
+            "DELETE FROM episode WHERE episode_id NOT IN (SELECT unnest(%s::text[]))",
+            (list(seed_ids),),
+        )
+        deleted = cur.rowcount
+
+        # Infoga nya episoder
+        inserted = dupes = 0
         for ep in episodes:
             cur.execute(
                 """
@@ -56,4 +73,5 @@ def seed_episodes(conn: psycopg.Connection, path: str | Path) -> tuple[int, int]
                 inserted += 1
             else:
                 dupes += 1
-    return inserted, dupes
+
+    return {"status": "ok", "inserted": inserted, "deleted": deleted, "unchanged": dupes}

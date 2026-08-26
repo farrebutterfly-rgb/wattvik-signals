@@ -1,6 +1,7 @@
 # Hemligheter och miljö
 .env
 *.local
+data/secrets/
 
 # Kördata
 logs/*.log

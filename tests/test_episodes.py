@@ -46,7 +46,7 @@ def test_price_delta_maste_vara_tal_eller_null(tmp_path):
 def test_seed_idempotent(tmp_path, db_conn):
     db_conn.execute("DELETE FROM episode WHERE episode_id = 'test-episod-1'")
     path = _write(tmp_path, [EP])
-    inserted, dupes = seed_episodes(db_conn, path)
-    assert (inserted, dupes) == (1, 0)
-    inserted, dupes = seed_episodes(db_conn, path)
-    assert (inserted, dupes) == (0, 1)
+    res = seed_episodes(db_conn, path, allow_prod=True)
+    assert (res["inserted"], res["unchanged"]) == (1, 0)
+    res = seed_episodes(db_conn, path, allow_prod=True)
+    assert (res["inserted"], res["unchanged"]) == (0, 1)

@@ -76,3 +76,15 @@ CREATE TABLE IF NOT EXISTS alerts_fired (
   FOREIGN KEY (sig_date, source, url) REFERENCES public_signal(sig_date, source, url)
     ON DELETE CASCADE
 );
+
+-- Extern referensdata (licensierad, distribueras INTE)
+CREATE TABLE IF NOT EXISTS external_ref (
+  id              serial PRIMARY KEY,
+  mpn             text NOT NULL,
+  source_name     text NOT NULL,
+  license_id      text NOT NULL,
+  lifecycle_status text,
+  eol_forecast    text,
+  imported_at     timestamptz DEFAULT now(),
+  raw             jsonb
+);

@@ -40,8 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     p_uni = sub.add_parser("universe-import", help="Importera universe från CSV")
     p_uni.add_argument("csv_path")
 
-    p_ep = sub.add_parser("seed-episodes", help="Ladda episodbiblioteket från JSON-seed")
+    p_ep = sub.add_parser("seed-episodes", help="Synka episodbiblioteket från JSON-seed (kräver --allow-prod)")
     p_ep.add_argument("--file", default="data/episodes_seed.json")
+    p_ep.add_argument("--allow-prod", action="store_true", help="Bekräfta att du vill synka mot denna databas")
 
     p_email = sub.add_parser("email-ingest", help="Hämta PCN/EOL från dedikerad inkorg (IMAP eller --from-dir)")
     p_email.add_argument("--from-dir", type=Path, help="Läs .eml-filer från katalog istället för IMAP")
@@ -49,6 +50,15 @@ def main(argv: list[str] | None = None) -> int:
     p_match = sub.add_parser("match", help="Träffmotor: korsreferera MPN mot universe/signal/episode")
     p_match.add_argument("csv_path", help="CSV med 'mpn'-kolumn")
     p_match.add_argument("--days", type=int, default=30, help="Dagar bakåt för signaler")
+
+    p_bom = sub.add_parser("bom-report", help="Generera BOM-signalrapport (HTML + markdown)")
+    p_bom.add_argument("csv_path", help="CSV med 'mpn'-kolumn")
+    p_bom.add_argument("--out-dir", default="reports", help="Utmatningskatalog")
+
+    p_ext = sub.add_parser("import-external", help="Importera extern licensierad referensdata till external_ref")
+    p_ext.add_argument("csv_path", help="CSV med kolumner mpn, lifecycle_status, eol_forecast")
+    p_ext.add_argument("--source", required=True, help="Källnamn")
+    p_ext.add_argument("--license", required=True, dest="license_id", help="Licens-ID")
 
     sub.add_parser("sources", help="Lista källor och deras status")
     sub.add_parser("status", help="Visa driftstatus för KRETS")
@@ -58,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("retag", help="Tagga om alla signaler i signal_tag (aldrig UPDATE)")
     sub.add_parser("sync-lovable", help="Synka public_signal till Lovable Cloud")
+
+    p_clean = sub.add_parser("clean-fixtures", help="Rensa fixture/test-data från databasen (kräver --allow-prod)")
+    p_clean.add_argument("--allow-prod", action="store_true", required=True, help="Bekräfta att du vill rensa denna databas")
 
     args = p.parse_args(argv)
 
@@ -122,10 +135,13 @@ def main(argv: list[str] | None = None) -> int:
         from .episodes import seed_episodes
         conn = get_conn()
         try:
-            inserted, dupes = seed_episodes(conn, args.file)
+            res = seed_episodes(conn, args.file, allow_prod=args.allow_prod)
         finally:
             conn.close()
-        print(f"Episoder: {inserted} infogade, {dupes} dubbletter")
+        if res["status"] == "blocked":
+            print(res["message"])
+            return 1
+        print(f"Episoder: {res['inserted']} infogade, {res['deleted']} borttagna, {res['unchanged']} oförändrade")
         return 0
 
     if args.cmd == "email-ingest":
@@ -141,6 +157,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "match":
         from .match import print_matches
         print_matches(args.csv_path, args.days)
+        return 0
+
+    if args.cmd == "bom-report":
+        from .bom_report import generate_report
+        html_path, md_path = generate_report(args.csv_path, args.out_dir)
+        print(f"HTML: {html_path}")
+        print(f"Markdown: {md_path}")
+        return 0
+
+    if args.cmd == "import-external":
+        from .external_ref_ingest import import_external
+        res = import_external(args.csv_path, args.source, args.license_id)
+        for r in res.results:
+            if r["status"] == "rejected":
+                print(f"  rad {r['row']}: AVVISAD — {'; '.join(r['errors'])}")
+        print(f"external_ref-import: {res.inserted} infogade, {res.rejected} avvisade")
         return 0
 
     if args.cmd == "status":
@@ -160,5 +192,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "sync-lovable":
         from .sync.lovable_push import main as sync_main
         return sync_main()
+
+    if args.cmd == "clean-fixtures":
+        from .clean_fixtures import clean_fixtures
+        res = clean_fixtures(allow_prod=args.allow_prod)
+        if res["status"] == "blocked":
+            print(res["message"])
+            return 1
+        print(f"Rensade {res['deleted_episodes']} fixture-episoder och {res['deleted_signals']} fixture-signaler")
+        return 0
 
     return 1
