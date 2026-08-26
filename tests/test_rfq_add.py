@@ -1,11 +1,6 @@
 import sqlite3
-from io import StringIO
-from pathlib import Path
-from unittest.mock import patch
 
-import pytest
-
-from krets.rfq_add import CSV_LOG, run_interactive_add
+from krets.rfq_add import run_interactive_add
 
 
 def _sqlite_conn():

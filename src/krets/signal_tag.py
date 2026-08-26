@@ -7,9 +7,6 @@ Regler:
 """
 from __future__ import annotations
 
-import re
-from datetime import datetime, timezone
-
 from .db_compat import adapt_date, ph
 
 RULE_VERSION = "v1-20260821"

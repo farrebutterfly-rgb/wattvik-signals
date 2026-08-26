@@ -1,21 +1,22 @@
 """Gemensamma JESD46-heuristiker. Osäkra fält -> None. Gissa aldrig."""
 from __future__ import annotations
+
 import re
 from datetime import date, datetime
 from email.message import EmailMessage
 from email.utils import parsedate_to_datetime
-from typing import Optional
+
 from . import Signal
 
-_EOL_PAT   = re.compile(r"\b(EOL|end[\s-]?of[\s-]?life|discontinu\w*|obsolet\w*|last[\s-]?time[\s-]?buy|LTB)\b", re.I)
+_EOL_PAT   = re.compile(r"\b(EOL|end[\s-]?of[\s-]?life|discontinu\w*|obsolet\w*|last[\s-]?time[\s-]?buy|LTB)\b", re.IGNORECASE)
 _MPN_PAT   = re.compile(r"\b([A-Z][A-Z0-9]{1,5}[0-9][A-Z0-9\-/]{2,18})\b")
 _MPN_STOP  = {"PCN", "EOL", "LTB", "JESD46", "PDF", "REV", "HTTP", "HTTPS"}
-_URL_PAT   = re.compile(r"https?://[^\s<>\"']+", re.I)
+_URL_PAT   = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 
 def detect_kind(subject: str) -> str:
     return "eol" if _EOL_PAT.search(subject) else "pcn"
 
-def extract_mpn(subject: str) -> Optional[str]:
+def extract_mpn(subject: str) -> str | None:
     for m in _MPN_PAT.finditer(subject.upper()):
         cand = m.group(1)
         if cand not in _MPN_STOP and any(c.isdigit() for c in cand):
@@ -29,7 +30,7 @@ def msg_date(msg: EmailMessage) -> date:
     except Exception:
         return datetime.utcnow().date()
 
-def first_url_in_body(msg: EmailMessage) -> Optional[str]:
+def first_url_in_body(msg: EmailMessage) -> str | None:
     # Endast länkextraktion — brödtexten lagras aldrig.
     try:
         body = msg.get_body(preferencelist=("plain", "html"))
@@ -43,7 +44,7 @@ def fallback_url(msg: EmailMessage) -> str:
     mid = (msg["Message-ID"] or "").strip() or f"nomsgid:{msg_date(msg).isoformat()}:{(msg['Subject'] or '')[:40]}"
     return f"msgid:{mid}"
 
-def parse_generic(msg: EmailMessage, source: str, category_hint: Optional[str] = None) -> list[Signal]:
+def parse_generic(msg: EmailMessage, source: str, category_hint: str | None = None) -> list[Signal]:
     subject = (msg["Subject"] or "").strip()
     if not subject:
         return []

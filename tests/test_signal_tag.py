@@ -1,7 +1,5 @@
 import sqlite3
 
-import pytest
-
 from krets.signal_tag import classify, tag_all_signals, tag_signal
 
 

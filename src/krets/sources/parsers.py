@@ -4,7 +4,6 @@ Signal-objekt. Endast rubrik+länk+datum extraheras — aldrig artikeltext.
 from __future__ import annotations
 
 import re
-import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 
@@ -35,21 +34,21 @@ def parse_rss(text: str, source: str, kind_default: str, today: date) -> list[Si
     för att undvika ET-namnrymdsbuggar)."""
     text = text.lstrip("\ufeff")
     out: list[Signal] = []
-    blocks = re.split(r"</(?:item|entry)>", text, flags=re.I)
+    blocks = re.split(r"</(?:item|entry)>", text, flags=re.IGNORECASE)
     for block in blocks:
-        m = re.search(r"<(item|entry)(?:\s[^>]*)?>", block, re.I)
+        m = re.search(r"<(item|entry)(?:\s[^>]*)?>", block, re.IGNORECASE)
         if not m:
             continue
         block = block[m.start():]
 
         def _tag(name: str) -> str | None:
-            m2 = re.search(rf"<{name}(?:\s[^>]*)?>(.*?)</{name}>", block, re.S | re.I)
+            m2 = re.search(rf"<{name}(?:\s[^>]*)?>(.*?)</{name}>", block, re.DOTALL | re.IGNORECASE)
             return m2.group(1).strip() if m2 else None
 
         title = _tag("title")
         link = _tag("link")
         if link is None:
-            m_link = re.search(r'<link[^>]+href="([^"]+)"', block, re.I)
+            m_link = re.search(r'<link[^>]+href="([^"]+)"', block, re.IGNORECASE)
             link = m_link.group(1).strip() if m_link else None
         pub = _tag("pubDate") or _tag("published") or _tag("updated")
         sig_date = today

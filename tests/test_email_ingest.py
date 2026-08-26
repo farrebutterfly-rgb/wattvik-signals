@@ -1,11 +1,13 @@
+import email
+import email.policy
 import sqlite3
 from pathlib import Path
-import email, email.policy
+
 import pytest
 
 from krets.sources.email_ingest import ingest, iter_dir, route
 from krets.sources.email_parsers import DOMAIN_REGISTRY
-from krets.sources.email_parsers.generic import extract_mpn, detect_kind
+from krets.sources.email_parsers.generic import detect_kind, extract_mpn
 
 FIX = Path(__file__).parent / "fixtures" / "emails"
 

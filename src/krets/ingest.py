@@ -56,7 +56,7 @@ def run_ingest(only: list[str] | None = None, today: date | None = None) -> Inge
                 res.fetched = len(signals)
                 res.inserted = insert_signals(conn, signals)
                 log.info("%s: %d hämtade, %d nya", src.name, res.fetched, res.inserted)
-            except Exception as exc:  # noqa: BLE001 — källfel stoppar aldrig körningen
+            except Exception as exc:
                 res.error = f"{type(exc).__name__}: {exc}"
                 log.error("%s: FEL %s", src.name, res.error)
 

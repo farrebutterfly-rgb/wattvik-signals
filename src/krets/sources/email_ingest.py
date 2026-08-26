@@ -24,12 +24,12 @@ import imaplib
 import logging
 import os
 import re
+import sqlite3
 import time
+from collections.abc import Iterable
 from email.message import EmailMessage
 from email.utils import parseaddr
 from pathlib import Path
-import sqlite3
-from typing import Iterable, Optional
 
 from ..config import REPO_ROOT
 from ..db import get_conn, insert_signals
@@ -67,7 +67,7 @@ def archive_message(raw: bytes, msg: EmailMessage, archive_root: Path) -> tuple[
     return p, False
 
 
-def route(msg: EmailMessage) -> Optional[tuple[str, object]]:
+def route(msg: EmailMessage) -> tuple[str, object] | None:
     _, addr = parseaddr(msg["From"] or "")
     domain = addr.rsplit("@", 1)[-1].lower() if "@" in addr else ""
     while domain:
@@ -238,8 +238,8 @@ def run_email_ingest(from_dir: Path | None = None, archive_root: Path | None = N
             src = iter_imap(mark_read=mark_read)
         stats = ingest(src, conn, archive_root)
         # Taggning + larmstubb (aldrig UPDATE)
-        from ..signal_tag import tag_all_signals
         from ..alerts import check_and_fire
+        from ..signal_tag import tag_all_signals
         tagged = tag_all_signals(conn)
         log.info("signal_tag: %d nya taggar", tagged)
         fired = check_and_fire(conn, since_days=1)

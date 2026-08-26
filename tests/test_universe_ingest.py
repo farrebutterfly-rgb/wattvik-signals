@@ -1,7 +1,4 @@
-from io import StringIO
 from pathlib import Path
-
-import pytest
 
 from krets.universe_ingest import import_csv, validate_row
 

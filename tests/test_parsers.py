@@ -1,7 +1,12 @@
 """Parsertester mot sparade fixtures (ingen nätverksåtkomst)."""
 from datetime import date
 
-from krets.sources.parsers import parse_rss, parse_trendforce, parse_vishay_pcn, parse_globx
+from krets.sources.parsers import (
+    parse_globx,
+    parse_rss,
+    parse_trendforce,
+    parse_vishay_pcn,
+)
 
 TODAY = date(2026, 8, 21)
 

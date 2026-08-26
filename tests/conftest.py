@@ -15,7 +15,7 @@ def db_conn():
 
     try:
         conn = get_conn()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         pytest.skip(f"Postgres ej tillgänglig: {exc}")
     init_db(conn)
     yield conn

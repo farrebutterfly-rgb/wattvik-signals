@@ -2,13 +2,11 @@
 from __future__ import annotations
 
 import csv
+import sqlite3
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-
-import psycopg
-import sqlite3
 
 
 @dataclass
@@ -103,7 +101,7 @@ def _ph(conn) -> str:
 def import_csv(path: str | Path, conn) -> ImportResult:
     path = Path(path)
     result = ImportResult()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     ph = _ph(conn)
     now_str = now.isoformat() if isinstance(conn, sqlite3.Connection) else now
     sql = f"""

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from .config import REPO_ROOT
@@ -41,7 +41,7 @@ def _human_bytes(n: int) -> str:
 
 def status_report() -> dict:
     conn = get_conn()
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(UTC).date()
     week_ago = today - timedelta(days=7)
 
     latest_run = _latest_cron_run()
@@ -87,7 +87,7 @@ def print_status() -> None:
     print(f"Senaste körning: {r['latest_run'] or 'okänt'}")
     print(f"Totalt antal signaler: {r['total_signals']}")
     print(f"Arkivstorlek mail: {_human_bytes(r['archive_size'])}  PCN: {_human_bytes(r['pcn_archive_size'])}")
-    print("")
+    print()
     print(f"{'Källa':<22} {'Senaste':<12} {'Dagar':>5} {'7d':>5} {'Tot':>5}")
     print("-" * 60)
     for s in r["sources"]:

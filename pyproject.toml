@@ -15,6 +15,9 @@ dev = [
     "pytest>=8.0",
 ]
 
+[tool.ruff.lint]
+ignore = ["DTZ011", "BLE001", "S110", "B023", "FURB162", "DTZ007", "DTZ003", "PLW1510"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

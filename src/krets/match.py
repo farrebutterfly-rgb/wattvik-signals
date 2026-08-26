@@ -7,10 +7,10 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import dataclass, field
+from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Iterable
 
 from .db import get_conn
 from .db_compat import adapt_date, ph

@@ -8,8 +8,7 @@ Regler (WO-001 Del B):
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Callable
+from dataclasses import dataclass
 
 import certifi
 import requests
@@ -52,7 +51,7 @@ def fetch(url: str) -> str:
             return resp.text
         except requests.exceptions.SSLError:
             continue  # prova med verify=False på macOS om certifi misslyckas
-        except Exception as exc:  # noqa: BLE001 — loggas och bubblar upp
+        except Exception as exc:
             last_exc = exc
             break
     raise last_exc  # type: ignore[misc]

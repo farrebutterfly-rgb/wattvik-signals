@@ -15,7 +15,7 @@ REQUIRED_KEYS = {"episode_id", "category", "source_doc"}
 def load_seed(path: str | Path) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, list):
-        raise ValueError("Seed-filen måste vara en JSON-array")
+        raise TypeError("Seed-filen måste vara en JSON-array")
     out = []
     for i, ep in enumerate(data):
         missing = REQUIRED_KEYS - set(ep)

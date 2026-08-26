@@ -10,7 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from krets.bom_report import _build_report, _html_report, _markdown_report, BomRow, SignalHit, EpisodeHit
+from krets.bom_report import (
+    BomRow,
+    EpisodeHit,
+    SignalHit,
+    _build_report,
+    _html_report,
+    _markdown_report,
+)
 
 
 @pytest.fixture

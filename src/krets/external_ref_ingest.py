@@ -30,8 +30,7 @@ def _iter_rows(path: Path):
         reader = csv.DictReader(f)
         if not reader.fieldnames:
             raise ValueError("CSV-filen har inga kolumner")
-        for i, row in enumerate(reader, start=2):
-            yield i, row
+        yield from enumerate(reader, start=2)
 
 
 def import_external(

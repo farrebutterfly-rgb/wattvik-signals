@@ -8,11 +8,8 @@ from __future__ import annotations
 import csv
 import re
 import sqlite3
-import sys
 from datetime import date
-from decimal import Decimal, InvalidOperation
-from pathlib import Path
-from typing import Callable
+from decimal import Decimal
 
 from .config import REPO_ROOT
 from .db import get_conn
@@ -152,9 +149,8 @@ def _read_field(name: str, label: str, required: bool) -> tuple[bool, object]:
 
 def _cross_validate(row: dict) -> list[str]:
     errors = []
-    if row.get("quote_valid_until") and row.get("rfq_date"):
-        if row["quote_valid_until"] < row["rfq_date"]:
-            errors.append("Offert giltig till kan inte vara före RFQ-datum.")
+    if row.get("quote_valid_until") and row.get("rfq_date") and row["quote_valid_until"] < row["rfq_date"]:
+        errors.append("Offert giltig till kan inte vara före RFQ-datum.")
     return errors
 
 

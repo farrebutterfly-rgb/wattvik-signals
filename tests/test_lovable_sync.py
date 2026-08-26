@@ -1,12 +1,8 @@
 import json
 import sqlite3
-from datetime import date
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
-
-from krets.sync.lovable_push import SYNC_STATE_PATH, run_sync
+from krets.sync.lovable_push import run_sync
 
 
 def _sqlite_conn():

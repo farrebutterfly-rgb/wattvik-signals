@@ -5,7 +5,6 @@ import shutil
 import subprocess
 import sys
 from datetime import date, timedelta
-from pathlib import Path
 
 from krets.config import REPO_ROOT, pg_dsn
 
