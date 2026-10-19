@@ -67,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("sources", help="Lista källor och deras status")
     sub.add_parser("status", help="Visa driftstatus för KRETS")
 
+    p_tack = sub.add_parser("tackning", help="HTML-blad: per dag och tillverkare insamlat, saknas eller ej bevakad")
+    p_tack.add_argument("--out", default="reports/tackning.html", help="Utmatningsfil")
+    p_tack.add_argument("--dagar", type=int, default=14, help="Antal dagar bakåt")
+
     p_digest = sub.add_parser("digest", help="Generera veckosammanfattning av signaler")
     p_digest.add_argument("--days", type=int, default=7, help="Antal dagar bakåt")
 
@@ -83,6 +87,19 @@ def main(argv: list[str] | None = None) -> int:
         for s in SOURCES:
             status = "AKTIV" if s.enabled else f"PARKERAD ({s.note})"
             print(f"{s.name:22s} {s.kind_default:14s} {status}")
+        return 0
+
+    if args.cmd == "tackning":
+        from .sources.registry import SOURCES
+        from .tackning import html_blad, tackning
+        rader = [r for f in sorted(log_dir().glob("krets-*.log"))
+                 for r in f.read_text(encoding="utf-8", errors="replace").splitlines()]
+        t = tackning(rader, [(s.name, s.enabled) for s in SOURCES if s.kind_default == "pcn"],
+                     datetime.now(UTC).astimezone(), args.dagar)
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html_blad(t), encoding="utf-8")
+        print(f"HTML: {out}" + ("  FLAGGA: senaste körning äldre än ett dygn" if t.gammal else ""))
         return 0
 
     from .db import get_conn, init_db
