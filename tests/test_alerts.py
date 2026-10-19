@@ -1,6 +1,10 @@
 import sqlite3
+from datetime import date
 
 from krets.alerts import check_and_fire
+
+# Relativt datum: signalfönstren räknas bakåt från idag.
+TODAY = date.today().isoformat()
 
 
 def _conn():
@@ -49,10 +53,10 @@ def test_pcn_eol_universe_alert():
     conn = _conn()
     conn.execute("INSERT INTO universe VALUES ('STM32H723ZGT6','MCU')")
     conn.execute(
-        "INSERT INTO public_signal VALUES ('2026-08-21','st','pcn','STM32H723ZGT6',NULL,'PCN','http://x')"
+        f"INSERT INTO public_signal VALUES ('{TODAY}','st','pcn','STM32H723ZGT6',NULL,'PCN','http://x')"
     )
     conn.execute(
-        "INSERT INTO signal_tag VALUES ('2026-08-21','st','http://x','pcn','v1')"
+        f"INSERT INTO signal_tag VALUES ('{TODAY}','st','http://x','pcn','v1')"
     )
     fired = check_and_fire(conn, since_days=7)
     assert fired["pcn_eol_universe"] == 1
@@ -63,10 +67,10 @@ def test_alert_idempotent():
     conn = _conn()
     conn.execute("INSERT INTO universe VALUES ('STM32H723ZGT6','MCU')")
     conn.execute(
-        "INSERT INTO public_signal VALUES ('2026-08-21','st','pcn','STM32H723ZGT6',NULL,'PCN','http://x')"
+        f"INSERT INTO public_signal VALUES ('{TODAY}','st','pcn','STM32H723ZGT6',NULL,'PCN','http://x')"
     )
     conn.execute(
-        "INSERT INTO signal_tag VALUES ('2026-08-21','st','http://x','pcn','v1')"
+        f"INSERT INTO signal_tag VALUES ('{TODAY}','st','http://x','pcn','v1')"
     )
     check_and_fire(conn, since_days=7)
     fired = check_and_fire(conn, since_days=7)

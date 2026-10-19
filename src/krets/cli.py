@@ -55,6 +55,10 @@ def main(argv: list[str] | None = None) -> int:
     p_bom.add_argument("csv_path", help="CSV med 'mpn'-kolumn")
     p_bom.add_argument("--out-dir", default="reports", help="Utmatningskatalog")
 
+    p_pcn = sub.add_parser("pcn-report", help="Utskrivbart HTML-blad per tillverkare och kategori med PCN/EOL")
+    p_pcn.add_argument("--days", type=int, default=30, help="Dagar bakåt")
+    p_pcn.add_argument("--out-dir", default="reports", help="Utmatningskatalog")
+
     p_ext = sub.add_parser("import-external", help="Importera extern licensierad referensdata till external_ref")
     p_ext.add_argument("csv_path", help="CSV med kolumner mpn, lifecycle_status, eol_forecast")
     p_ext.add_argument("--source", required=True, help="Källnamn")
@@ -92,26 +96,26 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "ingest":
         from .ingest import run_ingest
-        res = run_ingest(only=args.source)
-        for r in res.results:
-            if r.error:
-                print(f"  {r.source}: FEL {r.error}")
+        ingest_result = run_ingest(only=args.source)
+        for ingest_row in ingest_result.results:
+            if ingest_row.error:
+                print(f"  {ingest_row.source}: FEL {ingest_row.error}")
             else:
-                print(f"  {r.source}: {r.fetched} hämtade, {r.inserted} nya")
-        print(f"Totalt: {res.total_inserted} nya signaler ({res.run_date})")
+                print(f"  {ingest_row.source}: {ingest_row.fetched} hämtade, {ingest_row.inserted} nya")
+        print(f"Totalt: {ingest_result.total_inserted} nya signaler ({ingest_result.run_date})")
         return 0  # alltid 0 — fel loggas, ingen eskalering (WO-001)
 
     if args.cmd == "rfq-import":
-        from .rfq_ingest import import_csv
+        from .rfq_ingest import import_csv as rfq_import_csv
         conn = get_conn()
         try:
-            res = import_csv(args.csv_path, conn)
+            rfq_result = rfq_import_csv(args.csv_path, conn)
         finally:
             conn.close()
-        for r in res.results:
-            if r.status == "rejected":
-                print(f"  rad {r.row} ({r.rfq_id}): AVVISAD — {'; '.join(r.errors)}")
-        print(f"RFQ-import: {res.inserted} infogade, {res.duplicates} dubbletter, {res.rejected} avvisade")
+        for rfq_row in rfq_result.results:
+            if rfq_row.status == "rejected":
+                print(f"  rad {rfq_row.row} ({rfq_row.rfq_id}): AVVISAD — {'; '.join(rfq_row.errors)}")
+        print(f"RFQ-import: {rfq_result.inserted} infogade, {rfq_result.duplicates} dubbletter, {rfq_result.rejected} avvisade")
         return 0
 
     if args.cmd == "rfq-add":
@@ -119,29 +123,29 @@ def main(argv: list[str] | None = None) -> int:
         return rfq_add_main()
 
     if args.cmd == "universe-import":
-        from .universe_ingest import import_csv
+        from .universe_ingest import import_csv as universe_import_csv
         conn = get_conn()
         try:
-            res = import_csv(args.csv_path, conn)
+            universe_result = universe_import_csv(args.csv_path, conn)
         finally:
             conn.close()
-        for r in res.results:
-            if r.status == "rejected":
-                print(f"  {r.mpn or '?'}: AVVISAD — {'; '.join(r.errors)}")
-        print(f"Universe-import: {res.inserted} infogade, {res.duplicates} dubbletter, {res.rejected} avvisade")
+        for universe_row in universe_result.results:
+            if universe_row.status == "rejected":
+                print(f"  {universe_row.mpn or '?'}: AVVISAD — {'; '.join(universe_row.errors)}")
+        print(f"Universe-import: {universe_result.inserted} infogade, {universe_result.duplicates} dubbletter, {universe_result.rejected} avvisade")
         return 0
 
     if args.cmd == "seed-episodes":
         from .episodes import seed_episodes
         conn = get_conn()
         try:
-            res = seed_episodes(conn, args.file, allow_prod=args.allow_prod)
+            seed_result = seed_episodes(conn, args.file, allow_prod=args.allow_prod)
         finally:
             conn.close()
-        if res["status"] == "blocked":
-            print(res["message"])
+        if seed_result["status"] == "blocked":
+            print(seed_result["message"])
             return 1
-        print(f"Episoder: {res['inserted']} infogade, {res['deleted']} borttagna, {res['unchanged']} oförändrade")
+        print(f"Episoder: {seed_result['inserted']} infogade, {seed_result['deleted']} borttagna, {seed_result['unchanged']} oförändrade")
         return 0
 
     if args.cmd == "email-ingest":
@@ -166,13 +170,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Markdown: {md_path}")
         return 0
 
+    if args.cmd == "pcn-report":
+        from .pcn_report import generate_report as generate_pcn_report
+        try:
+            report_path = generate_pcn_report(args.out_dir, args.days)
+        except ValueError as exc:
+            p.error(str(exc))
+        print(f"HTML: {report_path}")
+        return 0
+
     if args.cmd == "import-external":
         from .external_ref_ingest import import_external
-        res = import_external(args.csv_path, args.source, args.license_id)
-        for r in res.results:
-            if r["status"] == "rejected":
-                print(f"  rad {r['row']}: AVVISAD — {'; '.join(r['errors'])}")
-        print(f"external_ref-import: {res.inserted} infogade, {res.rejected} avvisade")
+        external_result = import_external(args.csv_path, args.source, args.license_id)
+        for external_row in external_result.results:
+            if external_row["status"] == "rejected":
+                print(f"  rad {external_row['row']}: AVVISAD — {'; '.join(external_row['errors'])}")
+        print(f"external_ref-import: {external_result.inserted} infogade, {external_result.rejected} avvisade")
         return 0
 
     if args.cmd == "status":
@@ -195,11 +208,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "clean-fixtures":
         from .clean_fixtures import clean_fixtures
-        res = clean_fixtures(allow_prod=args.allow_prod)
-        if res["status"] == "blocked":
-            print(res["message"])
+        clean_result = clean_fixtures(allow_prod=args.allow_prod)
+        if clean_result["status"] == "blocked":
+            print(clean_result["message"])
             return 1
-        print(f"Rensade {res['deleted_episodes']} fixture-episoder och {res['deleted_signals']} fixture-signaler")
+        print(f"Rensade {clean_result['deleted_episodes']} fixture-episoder och {clean_result['deleted_signals']} fixture-signaler")
         return 0
 
     return 1

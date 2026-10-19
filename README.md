@@ -74,6 +74,11 @@ Se [ONBOARDING.md](ONBOARDING.md) för en icke-teknisk introduktion.
     ```bash
     uv run python -m krets seed-episodes
     ```
+14. Skriv ut senaste 30 dagarnas PCN/EOL, ett blad per tillverkare och kategori
+    (inklusive i dag, minst en dag; endast public_signal från tillverkarkällorna i källregistret, kända licenskällor bortfiltrerade, ingen poäng):
+    ```bash
+    uv run python -m krets pcn-report --days 30 --out-dir reports
+    ```
 
 ## Daglig drift
 
