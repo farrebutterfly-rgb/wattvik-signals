@@ -1,6 +1,6 @@
 # KRETS Dashboard
 
-Next.js 14-read-only-dashboard för KRETS. Byggs med Lovable enligt `DASHBOARD-PRD.md`.
+Next.js 14-read-only-dashboard för KRETS. Läser samma Postgres-vyer som ingesten skriver till.
 
 ## Setup
 

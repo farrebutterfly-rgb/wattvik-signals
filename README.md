@@ -1,7 +1,16 @@
-# KRETS
+# Wattvik signals (KRETS)
 
-Eget repo för KRETS. Ingen HolgerAI-kod, inga grundhandlingar, ingen delad
-tooling. Kör från `release`-branchen; `main` får endast mergeas med godkännande av ägaren.
+Bevakning av komponentbrist för elektronikinköp. Systemet läser varje dag tillverkarnas
+PCN- och EOL-notiser, distributörers marknadsbrev och branschpress, taggar dem och
+matchar dem mot en kunds artikellista (BOM). Inköparen får en lista över vilka
+artiklar som berörs, med länk till källan. Ingen poäng och inga gissningar: osäkra fält
+lämnas tomma.
+
+Byggt för Wattvik (wattvik.com) 2026. Projektet är vilande sedan oktober 2026.
+
+- Python 3.12, PostgreSQL, uv, pytest, ruff, GitHub Actions med Postgres som tjänst i CI
+- 107 tester (99 körs utan nätverk, 8 kräver levande källor och hoppas över i CI)
+- Endast publika källor. Licensvillkor per källa ligger i `licenses/`
 
 ## Vad som finns
 
@@ -99,16 +108,15 @@ Aktiva: Vishay PCN, J2 Sourcing, Fusion Greensheet, Astute, ECIA, TrendForce.
 Parkerade dokumenterade: ST, Infineon, onsemi, NXP, TI, Renesas, Nexperia, IBS,
 GlobX (se `licenses/`).
 
-## Dashboard (kommande)
+## Dashboard
 
-Se `DASHBOARD-PRD.md` för komplett beställning till Lovable. Kort:
 
 - Next.js 14-app under `dashboard/`, read-only.
 - Läser samma Postgres-vyer (`v_dashboard_*`) som Python-ingesten skriver till.
 - Sidor: Översikt, Signaler, Episoder, RFQ, Källstatus.
 - Mörkt tema, inga trackers, inga hemligheter i kod.
 
-Starta dashboard efter att Lovable byggt den:
+Starta dashboarden:
 
 ```bash
 cd dashboard
